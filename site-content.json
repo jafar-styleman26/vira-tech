@@ -1,0 +1,97 @@
+{
+  "app": "VIRA TECH",
+  "content": {
+    "siteTitle": "طراحی دیجیتال، فراتر از انتظار",
+    "siteDescription": "ما در VIRA TECH راهکارهای دیجیتال مدرن برای رشد کسب‌وکار شما ارائه می‌دهیم.",
+    "aboutTitle": "درباره VIRA TECH",
+    "aboutDescription": "VIRA TECH یک مجموعه فعال در زمینه طراحی وب‌سایت، فروشگاه اینترنتی و ابزارهای دیجیتال است.",
+    "buttonText": "شروع همکاری",
+    "sitePhone": "989058434159",
+    "siteEmail": "albwhmwdj@gmail.com"
+  },
+  "portfolio": [
+    {
+      "id": 1795347462826,
+      "name": "VIRA TEST",
+      "link": "https://example.com",
+      "description": "نمونه‌کار آزمایشی VIRA TECH"
+    }
+  ],
+  "services": [
+    {
+      "id": 1,
+      "name": "VIRA WEB",
+      "description": "طراحی وب‌سایت",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "VIRA ECOMMERCE",
+      "description": "فروشگاه اینترنتی",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "VIRA MANAGEMENT",
+      "description": "سیستم مدیریت",
+      "active": true
+    },
+    {
+      "id": 4,
+      "name": "VIRA SOFTWARE",
+      "description": "نرم‌افزارهای کاربردی",
+      "active": true
+    },
+    {
+      "id": 5,
+      "name": "VIRA AI",
+      "description": "ابزارهای هوش مصنوعی",
+      "active": true
+    },
+    {
+      "id": 6,
+      "name": "VIRA TOOLS",
+      "description": "ابزارهای دیجیتال",
+      "active": true
+    }
+  ],
+  "pricing": {
+    "plans": [
+      {
+        "name": "اقتصادی",
+        "price": "3900000",
+        "description": "مناسب شروع حضور آنلاین",
+        "features": [
+          "طراحی سایت معرفی ساده",
+          "صفحات اصلی و تماس",
+          "نمایش در موبایل و کامپیوتر",
+          "طراحی متناسب با برند"
+        ]
+      },
+      {
+        "name": "حرفه‌ای",
+        "price": "7900000",
+        "description": "مناسب کسب‌وکارهای در حال رشد",
+        "features": [
+          "تمام امکانات پکیج اقتصادی",
+          "صفحات و بخش‌های اختصاصی بیشتر",
+          "طراحی حرفه‌ای‌تر",
+          "بهینه‌سازی اولیه برای موتورهای جستجو"
+        ]
+      },
+      {
+        "name": "ویژه",
+        "price": "14900000",
+        "description": "برای نیازهای گسترده‌تر",
+        "features": [
+          "تمام امکانات پکیج حرفه‌ای",
+          "طراحی صفحات اختصاصی بیشتر",
+          "امکانات سفارشی توافق‌شده",
+          "بررسی و بهینه‌سازی تکمیلی"
+        ]
+      }
+    ],
+    "storePrice": "12900000",
+    "storeDescription": "امکاناتی مانند سبد خرید، ثبت سفارش، پنل مدیریت و اتصال درگاه پس از نیازسنجی و بررسی فنی قیمت‌گذاری می‌شوند."
+  }
+}

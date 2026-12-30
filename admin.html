@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIRA TECH | مدیریت</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b18;color:#f4f5ff;font-family:Vazirmatn,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-box{width:100%;max-width:400px;padding:32px;background:#11182c;border:1px solid #34345b;border-radius:18px;text-align:center}
+.login-logo,.logo{font-size:27px;font-weight:800;color:#a18aff}
+.login-box h2{margin:10px 0 5px}
+.login-box p,.muted{color:#8991ad;font-size:12px}
+.login-box input{margin-bottom:14px}
+.login-box button{width:100%}
+.login-error{color:#ff7777;font-size:13px;margin-top:12px}
+.layout{display:none;min-height:100vh}
+body.logged-in .layout{display:flex}
+body.logged-in .login-screen{display:none}
+aside{width:245px;background:#101529;border-left:1px solid #252c46;padding:25px 17px;flex-shrink:0}
+.sub{font-size:12px;color:#8991ad;margin:5px 0 25px}
+.menu-title{font-size:12px;color:#737d9d;margin:20px 10px 10px}
+.nav button{display:block;width:100%;text-align:right;border:0;background:transparent;color:#c4c9dc;padding:12px;border-radius:10px;margin:4px 0}
+.nav button:hover,.nav button.active{background:#29264d;color:#b7a6ff}
+main{flex:1;min-width:0;padding:30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+h1{font-size:23px;margin:0}
+.welcome{color:#8991ad;font-size:13px;margin-top:6px}
+.page{display:none}
+.page.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:22px}
+.card,.panel{background:#11182c;border:1px solid #252d49;border-radius:15px;padding:20px}
+.card-label{color:#9ba4c0;font-size:13px}
+.number{font-size:29px;font-weight:800;margin-top:9px}
+.purple{color:#a18aff}.blue{color:#59aaff}.green{color:#55d6a0}
+.panel{margin-bottom:20px}
+.panel h2{font-size:17px;margin:0 0 18px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+.btn{border:0;border-radius:9px;padding:10px 16px;background:#795bea;color:white}
+.btn:hover{opacity:.88}
+.btn.secondary{background:#252d49;color:#dce0f4}
+.btn.danger{background:#702d40}
+.btn.small{padding:6px 10px;font-size:12px}
+.field{display:flex;flex-direction:column;gap:7px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;color:#aeb6d0}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #303957;background:#0b1123;color:white;border-radius:9px;outline:none}
+textarea{min-height:95px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:#9278ff}
+.actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:13px 10px;text-align:right;border-bottom:1px solid #252d49;font-size:13px}
+th{color:#9da8c7}
+td{color:#e0e4f5}
+.status{padding:5px 9px;border-radius:20px;font-size:11px;background:#252d49}
+.status.done{background:#153b32;color:#62dfaa}
+.status.progress{background:#30294f;color:#c0aaff}
+.status.wait{background:#49351f;color:#ffcc7c}
+.empty{text-align:center;color:#8991ad;padding:25px}
+.activity{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #252d49;font-size:13px;gap:10px}
+.activity:last-child{border:0}
+.service-item{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid #252d49}
+.service-item:last-child{border:0}
+.footer{color:#727d9b;font-size:12px;margin-top:25px}
+.hidden{display:none!important}
+.notice{padding:13px;background:#18213b;border:1px solid #34345b;border-radius:10px;color:#b9c2e0;font-size:12px;line-height:2;margin-bottom:15px}
+@media(max-width:800px){
+.layout{display:block}
+aside{width:100%;padding:17px}
+.sub{margin-bottom:12px}
+.menu{display:flex;overflow-x:auto;gap:5px}
+.menu-title{display:none}
+.nav button{white-space:nowrap;width:auto;margin:0;padding:10px}
+main{padding:20px 14px}
+}
+@media(max-width:550px){
+.cards{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.top{align-items:flex-start}
+h1{font-size:19px}
+.service-item{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="login-screen">
+<div class="login-box">
+<div class="login-logo">VIRA TECH</div>
+<h2>ورود مدیر سیستم</h2>
+<p>برای ورود به پنل مدیریت اطلاعات خود را وارد کنید.</p>
+<form id="loginForm">
+<input id="username" placeholder="نام کاربری" autocomplete="username" required>
+<input id="password" type="password" placeholder="رمز عبور" autocomplete="current-password" required>
+<button class="btn" type="submit">ورود به پنل مدیریت</button>
+</form>
+<div id="loginError" class="login-error"></div>
+</div>
+</div>
+
+<div class="layout">
+<aside>
+<div class="logo">VIRA TECH</div>
+<div class="sub">پنل مدیریت اختصاصی</div>
+<div class="menu-title">منوی اصلی</div>
+<nav class="nav menu">
+<button class="active" data-page="dashboard">◈ داشبورد</button>
+<button data-page="projects">▣ پروژه‌ها</button>
+<button data-page="customers">♙ مشتریان</button>
+<button data-page="services">✦ خدمات</button>
+<button data-page="pricingAdmin">💰 تعرفه‌ها</button>
+<button data-page="orders">📦 سفارش‌ها</button>
+<button data-page="content">✎ محتوای سایت</button>
+<button data-page="settings">⚙ تنظیمات</button>
+</nav>
+</aside>
+
+<main>
+<div class="top">
+<div>
+<h1 id="pageTitle">داشبورد مدیریت</h1>
+<div class="welcome">به پنل مدیریت VIRA TECH خوش آمدید.</div>
+</div>
+<button class="btn danger" id="logout">خروج از پنل</button>
+</div>
+
+<section class="page active" id="dashboard">
+<div class="cards">
+<div class="card"><div class="card-label">کل پروژه‌ها</div><div class="number purple" id="totalProjects">۰</div></div>
+<div class="card"><div class="card-label">کل مشتریان</div><div class="number blue" id="totalCustomers">۰</div></div>
+<div class="card"><div class="card-label">خدمات فعال</div><div class="number green" id="totalServices">۰</div></div>
+</div>
+<div class="panel">
+<h2>وضعیت پروژه‌ها</h2>
+<div class="activity"><span>در حال انجام</span><strong id="progressCount">۰</strong></div>
+<div class="activity"><span>تکمیل‌شده</span><strong id="doneCount">۰</strong></div>
+<div class="activity"><span>در انتظار</span><strong id="waitCount">۰</strong></div>
+</div>
+<div class="panel">
+<h2>آخرین پروژه‌ها</h2>
+<div id="recentProjects" class="muted">هنوز پروژه‌ای ثبت نشده است.</div>
+</div>
+</section>
+
+<section class="page" id="projects">
+<div class="panel">
+<h2>ثبت پروژه جدید</h2>
+<form id="projectForm">
+<div class="form-grid">
+<div class="field"><label>نام پروژه</label><input id="projectName" required></div>
+<div class="field"><label>نام مشتری</label><input id="projectCustomer"></div>
+<div class="field"><label>وضعیت</label><select id="projectStatus"><option value="wait">در انتظار</option><option value="progress">در حال انجام</option><option value="done">تکمیل‌شده</option></select></div>
+<div class="field"><label>تاریخ</label><input id="projectDate" type="date"></div>
+</div>
+<div class="actions">
+<button class="btn" id="projectSubmit">ثبت پروژه</button>
+<button class="btn secondary hidden" type="button" id="cancelProject">لغو ویرایش</button>
+</div>
+</form>
+</div>
+<div class="panel">
+<h2>فهرست پروژه‌ها</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>نام پروژه</th><th>مشتری</th><th>وضعیت</th><th>تاریخ</th><th>عملیات</th></tr></thead>
+<tbody id="projectRows"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="page" id="customers">
+<div class="panel">
+<h2>ثبت مشتری جدید</h2>
+<form id="customerForm">
+<div class="form-grid">
+<div class="field"><label>نام مشتری</label><input id="customerName" required></div>
+<div class="field"><label>شماره تماس</label><input id="customerPhone"></div>
+<div class="field full"><label>ایمیل</label><input id="customerEmail" type="email"></div>
+</div>
+<div class="actions">
+<button class="btn" id="customerSubmit">ثبت مشتری</button>
+<button class="btn secondary hidden" type="button" id="cancelCustomer">لغو ویرایش</button>
+</div>
+</form>
+</div>
+<div class="panel">
+<h2>فهرست مشتریان</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>نام</th><th>شماره تماس</th><th>ایمیل</th><th>عملیات</th></tr></thead>
+<tbody id="customerRows"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="page" id="services">
+<div class="panel">
+<h2>افزودن خدمت جدید</h2>
+<form id="serviceForm">
+<div class="form-grid">
+<div class="field"><label>نام خدمت</label><input id="serviceName" required></div>
+<div class="field"><label>توضیحات</label><input id="serviceDescription"></div>
+</div>
+<div class="actions">
+<button class="btn" id="serviceSubmit">افزودن خدمت</button>
+<button class="btn secondary hidden" type="button" id="cancelService">لغو ویرایش</button>
+</div>
+</form>
+</div>
+<div class="panel">
+<h2>خدمات VIRA TECH</h2>
+<div id="serviceRows"></div>
+</div>
+</section>
+
+<section class="page" id="pricingAdmin">
+<div class="notice">
+تعرفه‌ها را در این بخش ویرایش کن. پس از ذخیره، از بخش «محتوای سایت» فایل site-content.json را دوباره دریافت و در GitHub جایگزین کن.
+</div>
+<div class="panel">
+<h2>مدیریت پکیج‌های طراحی وب‌سایت</h2>
+<form id="pricingForm">
+<div class="form-grid">
+<div class="field"><label>نام پکیج اول</label><input id="plan1Name" required></div>
+<div class="field"><label>قیمت پکیج اول (تومان)</label><input id="plan1Price" inputmode="numeric" required></div>
+<div class="field full"><label>توضیح پکیج اول</label><input id="plan1Description"></div>
+<div class="field full"><label>امکانات پکیج اول (هر مورد در یک خط)</label><textarea id="plan1Features"></textarea></div>
+
+<div class="field"><label>نام پکیج دوم</label><input id="plan2Name" required></div>
+<div class="field"><label>قیمت پکیج دوم (تومان)</label><input id="plan2Price" inputmode="numeric" required></div>
+<div class="field full"><label>توضیح پکیج دوم</label><input id="plan2Description"></div>
+<div class="field full"><label>امکانات پکیج دوم (هر مورد در یک خط)</label><textarea id="plan2Features"></textarea></div>
+
+<div class="field"><label>نام پکیج سوم</label><input id="plan3Name" required></div>
+<div class="field"><label>قیمت پکیج سوم (تومان)</label><input id="plan3Price" inputmode="numeric" required></div>
+<div class="field full"><label>توضیح پکیج سوم</label><input id="plan3Description"></div>
+<div class="field full"><label>امکانات پکیج سوم (هر مورد در یک خط)</label><textarea id="plan3Features"></textarea></div>
+
+<div class="field"><label>قیمت شروع فروشگاه اینترنتی (تومان)</label><input id="storePrice" inputmode="numeric" required></div>
+<div class="field full"><label>توضیحات فروشگاه اینترنتی</label><textarea id="storeDescription"></textarea></div>
+</div>
+<div class="actions"><button class="btn" type="submit">ذخیره تعرفه‌ها</button></div>
+<p class="muted" id="pricingMessage"></p>
+</form>
+</div>
+</section>
+
+<section class="page" id="content">
+<div class="notice">
+اطلاعات این بخش در مرورگر ذخیره می‌شوند. پس از ویرایش، فایل JSON را دریافت و در مخزن GitHub سایت بارگذاری کن تا تغییرات برای همه بازدیدکنندگان منتشر شوند.
+</div>
+<div class="panel">
+<h2>محتوای صفحه اصلی</h2>
+<form id="contentForm">
+<div class="form-grid">
+<div class="field full"><label>عنوان اصلی سایت</label><input id="siteTitle" placeholder="مثلاً طراحی دیجیتال، فراتر از انتظار"></div>
+<div class="field full"><label>متن معرفی صفحه اصلی</label><textarea id="siteDescription"></textarea></div>
+<div class="field"><label>عنوان بخش درباره ما</label><input id="aboutTitle"></div>
+<div class="field"><label>متن دکمه اصلی</label><input id="buttonText"></div>
+<div class="field full"><label>توضیحات درباره ما</label><textarea id="aboutDescription"></textarea></div>
+<div class="field"><label>شماره واتساپ</label><input id="sitePhone" placeholder="989058434159"></div>
+<div class="field"><label>ایمیل سایت</label><input id="siteEmail" type="email"></div>
+</div>
+<div class="actions"><button class="btn" type="submit">ذخیره محتوای سایت</button></div>
+</form>
+</div>
+<div class="panel">
+<h2>نمونه‌کارهای سایت</h2>
+<form id="portfolioForm">
+<div class="form-grid">
+<div class="field"><label>عنوان نمونه‌کار</label><input id="portfolioName" required></div>
+<div class="field"><label>لینک نمونه‌کار</label><input id="portfolioLink" type="url" placeholder="https://example.com"></div>
+<div class="field full"><label>توضیحات</label><textarea id="portfolioDescription"></textarea></div>
+</div>
+<div class="actions">
+<button class="btn" id="portfolioSubmit" type="submit">افزودن نمونه‌کار</button>
+<button class="btn secondary hidden" id="cancelPortfolio" type="button">لغو ویرایش</button>
+</div>
+</form>
+<div id="portfolioRows"></div>
+</div>
+<div class="panel">
+<h2>انتشار محتوای سایت</h2>
+<p class="muted">پس از ذخیره تغییرات، فایل site-content.json را دانلود کن و در پوشه اصلی مخزن GitHub قرار بده.</p>
+<button class="btn" id="exportContent" type="button">دریافت فایل محتوای سایت</button>
+<p class="muted" id="contentMessage"></p>
+</div>
+</section>
+
+<section class="page" id="settings">
+<div class="panel">
+<h2>تنظیمات پنل</h2>
+<div class="activity"><span>نسخه پنل</span><strong>۵.۰</strong></div>
+<div class="activity"><span>وضعیت ذخیره‌سازی</span><strong class="green">فعال در مرورگر</strong></div>
+<div class="activity"><span>وضعیت ورود</span><strong>مدیر</strong></div>
+</div>
+<div class="panel">
+<h2>پشتیبان‌گیری و بازیابی اطلاعات</h2>
+<p class="muted">از پروژه‌ها، مشتریان، خدمات و محتوای سایت پشتیبان تهیه کنید.</p>
+<div class="actions">
+<button class="btn" id="backupButton" type="button">دریافت فایل پشتیبان</button>
+<button class="btn secondary" id="restoreButton" type="button">بازیابی اطلاعات</button>
+<input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
+</div>
+<p class="muted" id="backupMessage"></p>
+</div>
+<div class="panel">
+<h2>پاک‌سازی اطلاعات</h2>
+<p class="muted">این گزینه تمام اطلاعات پنل را حذف می‌کند.</p>
+<button class="btn danger" id="resetData" type="button">حذف تمام اطلاعات</button>
+</div>
+</section>
+<section class="page" id="orders">
+    <h2>مدیریت سفارش‌های VIRA TECH</h2>
+
+    <h3>ثبت سفارش جدید</h3>
+
+    <form id="viraOrderForm">
+        <input id="orderName" placeholder="نام مشتری" required>
+        <input id="orderPhone" placeholder="شماره تماس" required>
+        <input id="orderService" placeholder="نوع سفارش یا خدمت" required>
+        <input id="orderPrice" type="number" placeholder="مبلغ سفارش به تومان">
+
+        <select id="orderStatus">
+            <option value="در انتظار بررسی">در انتظار بررسی</option>
+            <option value="در حال انجام">در حال انجام</option>
+            <option value="تکمیل شده">تکمیل شده</option>
+            <option value="لغو شده">لغو شده</option>
+        </select>
+
+        <button type="submit">ثبت سفارش</button>
+    </form>
+
+    <h3>فهرست سفارش‌ها</h3>
+    <div id="viraOrderList"></div>
+</section>
+<div class="footer">VIRA TECH © 2026 — تمام حقوق محفوظ است.</div>
+</main>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const defaultServices=[
+{id:1,name:"VIRA WEB",description:"طراحی وب‌سایت",active:true},
+{id:2,name:"VIRA ECOMMERCE",description:"فروشگاه اینترنتی",active:true},
+{id:3,name:"VIRA MANAGEMENT",description:"سیستم مدیریت",active:true},
+{id:4,name:"VIRA SOFTWARE",description:"نرم‌افزارهای کاربردی",active:true},
+{id:5,name:"VIRA AI",description:"ابزارهای هوش مصنوعی",active:true},
+{id:6,name:"VIRA TOOLS",description:"ابزارهای دیجیتال",active:true}
+];
+const defaultContent={
+siteTitle:"طراحی دیجیتال، فراتر از انتظار",
+siteDescription:"ما در VIRA TECH راهکارهای دیجیتال مدرن برای رشد کسب‌وکار شما ارائه می‌دهیم.",
+aboutTitle:"درباره VIRA TECH",
+aboutDescription:"VIRA TECH یک مجموعه فعال در زمینه طراحی وب‌سایت، فروشگاه اینترنتی و ابزارهای دیجیتال است.",
+buttonText:"شروع همکاری",
+sitePhone:"989058434159",
+siteEmail:"albwhmwdj@gmail.com"
+};
+
+const defaultPricing={
+plans:[
+{name:"اقتصادی",price:"3900000",description:"مناسب شروع حضور آنلاین",features:["طراحی سایت معرفی ساده","صفحات اصلی و تماس","نمایش در موبایل و کامپیوتر","طراحی متناسب با برند"]},
+{name:"حرفه‌ای",price:"7900000",description:"مناسب کسب‌وکارهای در حال رشد",features:["تمام امکانات پکیج اقتصادی","صفحات و بخش‌های اختصاصی بیشتر","طراحی حرفه‌ای‌تر","بهینه‌سازی اولیه برای موتورهای جستجو"]},
+{name:"ویژه",price:"14900000",description:"برای نیازهای گسترده‌تر",features:["تمام امکانات پکیج حرفه‌ای","طراحی صفحات اختصاصی بیشتر","امکانات سفارشی توافق‌شده","بررسی و بهینه‌سازی تکمیلی"]}
+],
+storePrice:"12900000",
+storeDescription:"امکاناتی مانند سبد خرید، ثبت سفارش، پنل مدیریت و اتصال درگاه پس از نیازسنجی و بررسی فنی قیمت‌گذاری می‌شوند."
+};
+
+function load(key,fallback){
+try{const v=JSON.parse(localStorage.getItem(key));return v===null?fallback:v;}
+catch(e){return fallback;}
+}
+let projects=load("vira_projects",[]);
+let customers=load("vira_customers",[]);
+let services=load("vira_services",defaultServices.map(x=>({...x})));
+let content=load("vira_site_content",{...defaultContent});
+let portfolio=load("vira_portfolio",[]);
+let pricing=load("vira_pricing",JSON.parse(JSON.stringify(defaultPricing)));
+let editProject=null,editCustomer=null,editService=null,editPortfolio=null;
+
+function save(){
+localStorage.setItem("vira_projects",JSON.stringify(projects));
+localStorage.setItem("vira_customers",JSON.stringify(customers));
+localStorage.setItem("vira_services",JSON.stringify(services));
+localStorage.setItem("vira_site_content",JSON.stringify(content));
+localStorage.setItem("vira_portfolio",JSON.stringify(portfolio));
+localStorage.setItem("vira_pricing",JSON.stringify(pricing));
+}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+const fa=n=>Number(n).toLocaleString("fa-IR");
+const statusText={wait:"در انتظار",progress:"در حال انجام",done:"تکمیل‌شده"};
+
+function showDashboard(){
+document.body.classList.add("logged-in");
+sessionStorage.setItem("vira_admin_login","yes");
+renderAll();
+}
+function showLogin(){
+document.body.classList.remove("logged-in");
+sessionStorage.removeItem("vira_admin_login");
+}
+$("loginForm").addEventListener("submit",e=>{
+e.preventDefault();
+if($("username").value.trim()==="admin" && $("password").value==="Vira@2026"){
+$("loginError").textContent="";
+showDashboard();
+}else $("loginError").textContent="نام کاربری یا رمز عبور اشتباه است.";
+});
+$("logout").onclick=()=>{showLogin();$("loginForm").reset();};
+if(sessionStorage.getItem("vira_admin_login")==="yes")document.body.classList.add("logged-in");
+
+document.querySelectorAll(".nav button").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+btn.classList.add("active");
+$(btn.dataset.page).classList.add("active");
+$("pageTitle").textContent=btn.textContent.replace(/^[^\s]+\s/,"");
+});
+});
+
+function updateDashboard(){
+$("totalProjects").textContent=fa(projects.length);
+$("totalCustomers").textContent=fa(customers.length);
+$("totalServices").textContent=fa(services.filter(s=>s.active).length);
+$("progressCount").textContent=fa(projects.filter(p=>p.status==="progress").length);
+$("doneCount").textContent=fa(projects.filter(p=>p.status==="done").length);
+$("waitCount").textContent=fa(projects.filter(p=>p.status==="wait").length);
+$("recentProjects").innerHTML=projects.length?projects.slice(-5).reverse().map(p=>`<div class="activity"><span>${safe(p.name)}</span><span>${statusText[p.status]||"نامشخص"}</span></div>`).join(""):"هنوز پروژه‌ای ثبت نشده است.";
+}
+
+function renderProjects(){
+$("projectRows").innerHTML=projects.length?projects.map(p=>`<tr><td>${safe(p.name)}</td><td>${safe(p.customer||"—")}</td><td><span class="status ${safe(p.status)}">${statusText[p.status]||"نامشخص"}</span></td><td>${safe(p.date||"—")}</td><td><button class="btn small secondary" onclick="editProjectItem(${Number(p.id)})">ویرایش</button> <button class="btn small danger" onclick="deleteProject(${Number(p.id)})">حذف</button></td></tr>`).join(""):'<tr><td colspan="5" class="empty">پروژه‌ای ثبت نشده است.</td></tr>';
+}
+$("projectForm").onsubmit=e=>{
+e.preventDefault();
+const item={id:editProject??Date.now(),name:$("projectName").value.trim(),customer:$("projectCustomer").value.trim(),status:$("projectStatus").value,date:$("projectDate").value};
+if(editProject!==null)projects=projects.map(p=>p.id===editProject?item:p);else projects.push(item);
+save();resetProjectForm();renderAll();
+};
+function editProjectItem(id){
+const p=projects.find(x=>x.id===id);if(!p)return;
+editProject=id;$("projectName").value=p.name;$("projectCustomer").value=p.customer||"";$("projectStatus").value=p.status;$("projectDate").value=p.date||"";
+$("projectSubmit").textContent="ذخیره تغییرات";$("cancelProject").classList.remove("hidden");
+}
+function deleteProject(id){if(!confirm("این پروژه حذف شود؟"))return;projects=projects.filter(p=>p.id!==id);save();renderAll();}
+function resetProjectForm(){$("projectForm").reset();editProject=null;$("projectSubmit").textContent="ثبت پروژه";$("cancelProject").classList.add("hidden");}
+$("cancelProject").onclick=resetProjectForm;
+
+function renderCustomers(){
+$("customerRows").innerHTML=customers.length?customers.map(c=>`<tr><td>${safe(c.name)}</td><td>${safe(c.phone||"—")}</td><td>${safe(c.email||"—")}</td><td><button class="btn small secondary" onclick="editCustomerItem(${Number(c.id)})">ویرایش</button> <button class="btn small danger" onclick="deleteCustomer(${Number(c.id)})">حذف</button></td></tr>`).join(""):'<tr><td colspan="4" class="empty">مشتری‌ای ثبت نشده است.</td></tr>';
+}
+$("customerForm").onsubmit=e=>{
+e.preventDefault();
+const item={id:editCustomer??Date.now(),name:$("customerName").value.trim(),phone:$("customerPhone").value.trim(),email:$("customerEmail").value.trim()};
+if(editCustomer!==null)customers=customers.map(c=>c.id===editCustomer?item:c);else customers.push(item);
+save();resetCustomerForm();renderAll();
+};
+function editCustomerItem(id){
+const c=customers.find(x=>x.id===id);if(!c)return;
+editCustomer=id;$("customerName").value=c.name;$("customerPhone").value=c.phone||"";$("customerEmail").value=c.email||"";
+$("customerSubmit").textContent="ذخیره تغییرات";$("cancelCustomer").classList.remove("hidden");
+}
+function deleteCustomer(id){if(!confirm("این مشتری حذف شود؟"))return;customers=customers.filter(c=>c.id!==id);save();renderAll();}
+function resetCustomerForm(){$("customerForm").reset();editCustomer=null;$("customerSubmit").textContent="ثبت مشتری";$("cancelCustomer").classList.add("hidden");}
+$("cancelCustomer").onclick=resetCustomerForm;
+
+function renderServices(){
+$("serviceRows").innerHTML=services.length?services.map(s=>`<div class="service-item"><div><strong>${safe(s.name)}</strong><div class="muted">${safe(s.description||"بدون توضیحات")}</div><span class="muted">${s.active?"فعال":"غیرفعال"}</span></div><div class="actions"><button class="btn small secondary" onclick="toggleService(${Number(s.id)})">${s.active?"غیرفعال‌کردن":"فعال‌کردن"}</button> <button class="btn small secondary" onclick="editServiceItem(${Number(s.id)})">ویرایش</button> <button class="btn small danger" onclick="deleteService(${Number(s.id)})">حذف</button></div></div>`).join(""):'<div class="empty">خدمتی ثبت نشده است.</div>';
+}
+$("serviceForm").onsubmit=e=>{
+e.preventDefault();
+const old=services.find(s=>s.id===editService);
+const item={id:editService??Date.now(),name:$("serviceName").value.trim(),description:$("serviceDescription").value.trim(),active:old?old.active:true};
+if(editService!==null)services=services.map(s=>s.id===editService?item:s);else services.push(item);
+save();resetServiceForm();renderAll();
+};
+function editServiceItem(id){
+const s=services.find(x=>x.id===id);if(!s)return;
+editService=id;$("serviceName").value=s.name;$("serviceDescription").value=s.description||"";
+$("serviceSubmit").textContent="ذخیره تغییرات";$("cancelService").classList.remove("hidden");
+}
+function toggleService(id){services=services.map(s=>s.id===id?{...s,active:!s.active}:s);save();renderAll();}
+function deleteService(id){if(!confirm("این خدمت حذف شود؟"))return;services=services.filter(s=>s.id!==id);save();renderAll();}
+function resetServiceForm(){$("serviceForm").reset();editService=null;$("serviceSubmit").textContent="افزودن خدمت";$("cancelService").classList.add("hidden");}
+$("cancelService").onclick=resetServiceForm;
+
+/* مدیریت تعرفه‌ها */
+function renderPricing(){
+const plans=pricing.plans||defaultPricing.plans;
+plans.forEach((plan,index)=>{
+const n=index+1;
+$("plan"+n+"Name").value=plan.name||"";
+$("plan"+n+"Price").value=plan.price||"";
+$("plan"+n+"Description").value=plan.description||"";
+$("plan"+n+"Features").value=Array.isArray(plan.features)?plan.features.join("\n"):"";
+});
+$("storePrice").value=pricing.storePrice||"";
+$("storeDescription").value=pricing.storeDescription||"";
+}
+$("pricingForm").onsubmit=e=>{
+e.preventDefault();
+const plans=[1,2,3].map(n=>({
+name:$("plan"+n+"Name").value.trim(),
+price:$("plan"+n+"Price").value.replace(/[^\d]/g,""),
+description:$("plan"+n+"Description").value.trim(),
+features:$("plan"+n+"Features").value.split(/\n+/).map(x=>x.trim()).filter(Boolean)
+}));
+if(plans.some(p=>!p.price)){
+alert("لطفاً قیمت هر سه پکیج را وارد کن.");
+return;
+}
+pricing={
+plans,
+storePrice:$("storePrice").value.replace(/[^\d]/g,""),
+storeDescription:$("storeDescription").value.trim()
+};
+save();
+$("pricingMessage").textContent="تعرفه‌ها در مرورگر ذخیره شدند. برای انتشار، فایل JSON را دوباره دریافت کن.";
+alert("تعرفه‌ها ذخیره شدند.");
+};
+
+/* محتوای سایت */
+function renderContent(){
+$("siteTitle").value=content.siteTitle||"";
+$("siteDescription").value=content.siteDescription||"";
+$("aboutTitle").value=content.aboutTitle||"";
+$("aboutDescription").value=content.aboutDescription||"";
+$("buttonText").value=content.buttonText||"";
+$("sitePhone").value=content.sitePhone||"";
+$("siteEmail").value=content.siteEmail||"";
+renderPortfolio();
+}
+$("contentForm").onsubmit=e=>{
+e.preventDefault();
+content={
+siteTitle:$("siteTitle").value.trim(),
+siteDescription:$("siteDescription").value.trim(),
+aboutTitle:$("aboutTitle").value.trim(),
+aboutDescription:$("aboutDescription").value.trim(),
+buttonText:$("buttonText").value.trim(),
+sitePhone:$("sitePhone").value.trim(),
+siteEmail:$("siteEmail").value.trim()
+};
+save();
+$("contentMessage").textContent="محتوای سایت در مرورگر ذخیره شد. برای انتشار فایل خروجی را دریافت کن.";
+alert("محتوای سایت ذخیره شد.");
+};
+function renderPortfolio(){
+    $("portfolioRows").innerHTML = portfolio.length
+        ? portfolio.map(p => `
+            <div class="service-item">
+                <div>
+                    <strong>${safe(p.name)}</strong>
+                    <div class="muted">${safe(p.description || "بدون توضیحات")}</div>
+                    <div class="muted">${safe(p.link || "بدون لینک")}</div>
+                </div>
+                <div class="actions">
+                    <button class="btn small secondary" type="button" onclick="editPortfolioItem(${Number(p.id)})">ویرایش</button>
+                    <button class="btn small danger" type="button" onclick="deletePortfolio(${Number(p.id)})">حذف</button>
+                </div>
+            </div>
+        `).join("")
+        : '<div class="empty">هنوز نمونه‌کاری اضافه نشده است.</div>';
+}
+
+function editPortfolioItem(id){
+    const item = portfolio.find(p => Number(p.id) === Number(id));
+    if (!item) return;
+
+    editPortfolio = Number(item.id);
+    $("portfolioName").value = item.name || "";
+    $("portfolioLink").value = item.link || "";
+    $("portfolioDescription").value = item.description || "";
+    $("portfolioSubmit").textContent = "ذخیره تغییرات";
+    $("cancelPortfolio").classList.remove("hidden");
+    $("portfolioForm").scrollIntoView({behavior: "smooth", block: "center"});
+}
+
+function resetPortfolioForm(){
+    editPortfolio = null;
+    $("portfolioForm").reset();
+    $("portfolioSubmit").textContent = "افزودن نمونه‌کار";
+    $("cancelPortfolio").classList.add("hidden");
+}
+
+$("cancelPortfolio").onclick = resetPortfolioForm;
+
+$("portfolioForm").onsubmit = e => {
+    e.preventDefault();
+
+    const item = {
+        name: $("portfolioName").value.trim(),
+        link: $("portfolioLink").value.trim(),
+        description: $("portfolioDescription").value.trim()
+    };
+
+    if (editPortfolio !== null) {
+        portfolio = portfolio.map(p =>
+            Number(p.id) === Number(editPortfolio) ? {...p, ...item} : p
+        );
+    } else {
+        portfolio.push({id: Date.now(), ...item});
+    }
+
+    save();
+    resetPortfolioForm();
+    renderPortfolio();
+};
+
+function deletePortfolio(id){
+    if (!confirm("این نمونه‌کار حذف شود؟")) return;
+
+    portfolio = portfolio.filter(p => Number(p.id) !== Number(id));
+
+    if (Number(editPortfolio) === Number(id)) {
+        resetPortfolioForm();
+    }
+
+    save();
+    renderPortfolio();
+}
+
+function downloadJSON(data,filename){
+const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("exportContent").onclick=()=>{
+downloadJSON({app:"VIRA TECH",content:content,portfolio:portfolio,services:services.filter(s=>s.active),pricing:pricing},"site-content.json");
+$("contentMessage").textContent="فایل site-content.json دانلود شد. آن را در پوشه اصلی مخزن GitHub قرار بده.";
+};
+
+/* پشتیبان‌گیری کامل */
+$("backupButton").onclick=()=>{
+downloadJSON({app:"VIRA TECH",version:"5.0",date:new Date().toISOString(),projects,customers,services,content,portfolio,pricing},"VIRA-TECH-Backup.json");
+$("backupMessage").textContent="فایل پشتیبان دانلود شد.";
+};
+$("restoreButton").onclick=()=>$("restoreFile").click();
+$("restoreFile").onchange=e=>{
+const file=e.target.files[0];if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{
+try{
+const d=JSON.parse(reader.result);
+if(d.app!=="VIRA TECH"||!Array.isArray(d.projects)||!Array.isArray(d.customers)||!Array.isArray(d.services))throw Error();
+if(!confirm("اطلاعات فعلی با فایل پشتیبان جایگزین شود؟"))return;
+projects=d.projects;customers=d.customers;services=d.services;
+content=d.content||{...defaultContent};
+portfolio=Array.isArray(d.portfolio)?d.portfolio:[];
+pricing=d.pricing||JSON.parse(JSON.stringify(defaultPricing));
+save();renderAll();alert("بازیابی اطلاعات انجام شد.");
+}catch(err){alert("فایل پشتیبان معتبر نیست.");}
+finally{e.target.value="";}
+};
+reader.readAsText(file);
+};
+$("resetData").onclick=()=>{
+if(!confirm("تمام پروژه‌ها، مشتریان، خدمات و محتوای سایت حذف شوند؟"))return;
+projects=[];customers=[];services=defaultServices.map(x=>({...x}));
+content={...defaultContent};portfolio=[];
+pricing=JSON.parse(JSON.stringify(defaultPricing));
+save();renderAll();alert("اطلاعات پاک‌سازی شد.");
+};
+
+function renderAll(){
+renderProjects();
+renderCustomers();
+renderServices();
+updateDashboard();
+renderContent();
+renderPricing();
+}
+save();
+renderAll();
+</script>
+  
+<!-- VIRA TECH ORDER MANAGEMENT -->
+
+<style>
+#orders .panel {
+    background: #11182c;
+    border: 1px solid #252d49;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+#orders input,
+#orders select {
+    margin-bottom: 12px;
+}
+
+.vira-order {
+    background: #202943;
+    border: 1px solid #343d5a;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 10px;
+}
+
+.vira-order p {
+    color: #c4c9dc;
+    font-size: 13px;
+}
+</style>
+
+<script>
+function viraGetOrders() {
+    try {
+        return JSON.parse(localStorage.getItem("vira_orders") || "[]");
+    } catch (e) {
+        return [];
+    }
+}
+
+function viraAddOrder(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("orderName").value.trim();
+    const phone = document.getElementById("orderPhone").value.trim();
+    const service = document.getElementById("orderService").value.trim();
+    const price = document.getElementById("orderPrice").value;
+    const status = document.getElementById("orderStatus").value;
+
+    if (!name || !phone || !service) {
+        alert("لطفاً اطلاعات ضروری را وارد کنید.");
+        return;
+    }
+
+    const orders = viraGetOrders();
+
+    orders.push({
+        id: Date.now(),
+        name,
+        phone,
+        service,
+        price,
+        status,
+        date: new Date().toLocaleDateString("fa-IR")
+    });
+
+    localStorage.setItem("vira_orders", JSON.stringify(orders));
+
+    document.getElementById("viraOrderForm").reset();
+
+    viraRenderOrders();
+    alert("سفارش با موفقیت ثبت شد.");
+}
+
+function viraDeleteOrder(id) {
+    if (!confirm("این سفارش حذف شود؟")) return;
+
+    const orders = viraGetOrders().filter(order => order.id !== id);
+
+    localStorage.setItem("vira_orders", JSON.stringify(orders));
+
+    viraRenderOrders();
+}
+
+function viraEscape(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function viraRenderOrders() {
+    const list = document.getElementById("viraOrderList");
+    if (!list) return;
+
+    const orders = viraGetOrders();
+
+    if (!orders.length) {
+        list.innerHTML = '<div class="empty">هنوز سفارشی ثبت نشده است.</div>';
+        return;
+    }
+
+    list.innerHTML = orders.map(order => `
+        <div class="vira-order">
+            <strong>${viraEscape(order.name)}</strong>
+            <p>شماره تماس: ${viraEscape(order.phone)}</p>
+            <p>خدمت: ${viraEscape(order.service)}</p>
+            <p>مبلغ: ${viraEscape(order.price || "توافقی")} تومان</p>
+            <p>وضعیت: ${viraEscape(order.status)}</p>
+            <p>تاریخ: ${viraEscape(order.date)}</p>
+            <button class="btn small danger"
+                onclick="viraDeleteOrder(${Number(order.id)})">
+                حذف سفارش
+            </button>
+        </div>
+    `).join("");
+}
+
+document.getElementById("viraOrderForm").addEventListener("submit", viraAddOrder);
+
+viraRenderOrders();
+</script>
+
+</body>
+</html>
+
+
