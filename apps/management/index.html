@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VIRA MANAGEMENT | مدیریت کسب‌وکار</title>
+    <meta name="description" content="سیستم مدیریت مشتریان، محصولات، سفارش‌ها و امور مالی VIRA MANAGEMENT">
+    <meta name="theme-color" content="#080d1c">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- =================================
+         منوی کناری
+    ================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">V</div>
+            <div>
+                <h2>VIRA MANAGEMENT</h2>
+                <span>Business Management System</span>
+            </div>
+        </div>
+
+        <div class="menu-title">منوی اصلی</div>
+
+        <nav>
+            <ul class="sidebar-menu">
+
+                <li>
+                    <a href="#dashboard" class="menu-link active">
+                        <span class="icon">▦</span>
+                        داشبورد
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#customers" class="menu-link">
+                        <span class="icon">♙</span>
+                        مشتریان
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#products" class="menu-link">
+                        <span class="icon">▣</span>
+                        محصولات
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#orders" class="menu-link">
+                        <span class="icon">▤</span>
+                        سفارش‌ها
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#finance" class="menu-link">
+                        <span class="icon">＄</span>
+                        امور مالی
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#reports" class="menu-link">
+                        <span class="icon">▥</span>
+                        گزارش‌ها
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#settings" class="menu-link">
+                        <span class="icon">⚙</span>
+                        تنظیمات
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>VIRA TECH © 2026</p>
+            <p>Version 3.1.0</p>
+        </div>
+
+    </aside>
+
+    <!-- =================================
+         محتوای اصلی
+    ================================== -->
+
+    <main class="main-content">
+
+        <!-- هدر -->
+
+        <header class="topbar">
+
+            <div class="page-title">
+                <h1>پنل مدیریت ویرا</h1>
+                <p>مدیریت هوشمند کسب‌وکار شما</p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="user-profile">
+                    <div class="user-avatar">V</div>
+                    <span>مدیر سیستم</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- =================================
+             داشبورد
+        ================================== -->
+
+        <section id="dashboard" class="page-section active">
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">♙</div>
+                    <h3>تعداد مشتریان</h3>
+                    <div class="stat-value" id="totalCustomers">۰</div>
+                </div>
+
+                <div class="stat-card blue">
+                    <div class="stat-icon">▣</div>
+                    <h3>تعداد محصولات</h3>
+                    <div class="stat-value" id="totalProducts">۰</div>
+                </div>
+
+                <div class="stat-card green">
+                    <div class="stat-icon">▤</div>
+                    <h3>تعداد سفارش‌ها</h3>
+                    <div class="stat-value" id="totalOrders">۰</div>
+                </div>
+
+                <div class="stat-card orange">
+                    <div class="stat-icon">＄</div>
+                    <h3>مجموع دریافتی</h3>
+                    <div class="stat-value" id="totalIncome">۰ تومان</div>
+                </div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">◷</div>
+                    <h3>مجموع بدهی مشتریان</h3>
+                    <div class="stat-value" id="totalDebt">۰ تومان</div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <!-- نمودار -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>گزارش درآمد و هزینه</h3>
+                            <p>عملکرد مالی هفت روز اخیر</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="incomeChart"></canvas>
+                    </div>
+
+                </div>
+
+                <!-- هشدار موجودی -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>هشدار موجودی محصولات</h3>
+                            <p>محصولات با موجودی کم یا تمام‌شده</p>
+                        </div>
+                    </div>
+
+                    <div id="stockAlerts" class="stock-alerts">
+                        <div class="alert-item">
+                            در حال بررسی موجودی...
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- سفارش‌های اخیر -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>آخرین سفارش‌ها</h3>
+                    <a href="#orders" class="view-all">مشاهده همه</a>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>شماره فاکتور</th>
+                                <th>مشتری</th>
+                                <th>مبلغ کل</th>
+                                <th>وضعیت</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentOrdersTable"></tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             مشتریان
+        ================================== -->
+
+        <section id="customers" class="page-section">
+
+            <div class="table-toolbar">
+
+                <h3>مدیریت مشتریان</h3>
+
+                <div class="table-actions">
+                    <button class="btn btn-primary" data-action="add-customer">
+                        + افزودن مشتری
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>نام مشتری</th>
+                                <th>شماره تماس</th>
+                                <th>آدرس</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customersTable"></tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             محصولات
+        ================================== -->
+
+        <section id="products" class="page-section">
+
+            <div class="table-toolbar">
+
+                <h3>مدیریت محصولات</h3>
+
+                <div class="table-actions">
+                    <button class="btn btn-primary" data-action="add-product">
+                        + افزودن محصول
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>نام محصول</th>
+                                <th>قیمت</th>
+                                <th>موجودی</th>
+                                <th>وضعیت موجودی</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productsTable"></tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             سفارش‌ها
+        ================================== -->
+
+        <section id="orders" class="page-section">
+
+            <div class="table-toolbar">
+
+                <h3>مدیریت سفارش‌ها</h3>
+
+                <div class="table-actions">
+
+                    <button class="btn btn-primary" data-action="add-order">
+                        + ثبت سفارش جدید
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>شماره فاکتور</th>
+                                <th>مشتری</th>
+                                <th>محصول</th>
+                                <th>تعداد</th>
+                                <th>مبلغ کل</th>
+                                <th>پرداخت‌شده</th>
+                                <th>مانده</th>
+                                <th>تاریخ</th>
+                                <th>وضعیت</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ordersTable"></tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             امور مالی
+        ================================== -->
+
+        <section id="finance" class="page-section">
+
+            <div class="table-toolbar">
+
+                <h3>مدیریت امور مالی</h3>
+
+                <div class="table-actions">
+
+                    <button class="btn btn-primary" data-action="add-finance">
+                        + ثبت تراکنش جدید
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>عنوان</th>
+                                <th>نوع</th>
+                                <th>مبلغ</th>
+                                <th>روش پرداخت</th>
+                                <th>تاریخ</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="financeTable"></tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             گزارش‌ها
+        ================================== -->
+
+        <section id="reports" class="page-section">
+
+            <div class="table-toolbar">
+                <h3>گزارش‌های مدیریتی</h3>
+            </div>
+
+            <div class="report-grid">
+
+                <div class="report-card">
+                    <h4>مجموع دریافتی</h4>
+                    <strong id="reportReceivedAmount">۰ تومان</strong>
+                </div>
+
+                <div class="report-card">
+                    <h4>مجموع بدهی</h4>
+                    <strong id="reportDebtAmount">۰ تومان</strong>
+                </div>
+
+                <div class="report-card">
+                    <h4>تعداد سفارش‌های بدهکار</h4>
+                    <strong id="reportDebtOrders">۰</strong>
+                </div>
+
+                <div class="report-card">
+                    <h4>تعداد مشتریان بدهکار</h4>
+                    <strong id="reportDebtCustomers">۰</strong>
+                </div>
+
+                <div class="report-card">
+                    <h4>تعداد تراکنش‌ها</h4>
+                    <strong id="reportTransactions">۰</strong>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>لیست مشتریان بدهکار</h3>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>نام مشتری</th>
+                                <th>تعداد سفارش بدهکار</th>
+                                <th>مجموع بدهی</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="debtCustomersTable"></tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             تنظیمات
+        ================================== -->
+
+        <section id="settings" class="page-section">
+
+            <div class="table-toolbar">
+                <h3>تنظیمات سیستم</h3>
+            </div>
+
+            <div class="settings-grid">
+
+                <!-- پشتیبان‌گیری -->
+
+                <div class="settings-card">
+
+                    <h3>پشتیبان‌گیری اطلاعات</h3>
+
+                    <p>
+                        از اطلاعات مشتریان، محصولات، سفارش‌ها و تراکنش‌های مالی
+                        یک نسخه پشتیبان تهیه کنید.
+                    </p>
+
+                    <button class="btn btn-primary" id="exportBackup">
+                        دریافت فایل پشتیبان
+                    </button>
+
+                </div>
+
+                <!-- بازیابی -->
+
+                <div class="settings-card">
+
+                    <h3>بازیابی اطلاعات</h3>
+
+                    <p>
+                        با انتخاب فایل پشتیبان قبلی، اطلاعات سیستم را بازیابی کنید.
+                        اطلاعات فعلی با اطلاعات فایل جایگزین خواهند شد.
+                    </p>
+
+                    <input
+                        type="file"
+                        id="backupFile"
+                        accept=".json,application/json"
+                        hidden
+                    >
+
+                    <button class="btn btn-secondary" id="importBackup">
+                        انتخاب فایل پشتیبان
+                    </button>
+
+                </div>
+
+                <!-- نسخه -->
+
+                <div class="settings-card">
+
+                    <h3>درباره نرم‌افزار</h3>
+
+                    <p>
+                        VIRA MANAGEMENT یک سیستم مدیریت کسب‌وکار از مجموعه VIRA TECH است.
+                    </p>
+
+                    <p>نسخه نرم‌افزار: 3.1.0</p>
+                    <p>سال انتشار: 2026</p>
+
+                </div>
+
+                <!-- اطلاعات -->
+
+                <div class="settings-card">
+
+                    <h3>اطلاعات سیستم</h3>
+
+                    <p>
+                        اطلاعات برنامه در حافظه مرورگر شما ذخیره می‌شوند.
+                        برای جلوگیری از دست رفتن اطلاعات، مرتباً فایل پشتیبان بگیرید.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- =================================
+     پنجره مودال
+================================== -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h3 id="modalTitle">فرم اطلاعات</h3>
+
+            <button
+                type="button"
+                class="close-modal"
+                id="closeModal"
+                aria-label="بستن"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div id="modalBody"></div>
+
+    </div>
+
+</div>
+
+<!-- =================================
+     فایل جاوااسکریپت
+================================== -->
+
+<script src="script.js"></script>
+
+</body>
+</html>

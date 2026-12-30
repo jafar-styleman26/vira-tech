@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1c">
+    <title>VIRA TOOLS | ابزارهای هوشمند ویرا</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>VIRA <span>TOOLS</span></h2>
+            <small>مجموعه ابزارهای دیجیتال</small>
+        </div>
+
+        <nav class="navigation">
+            <p class="nav-title">منوی اصلی</p>
+
+            <a href="#" class="nav-link active" data-tool="dashboard">🏠 داشبورد</a>
+            <a href="#" class="nav-link" data-tool="qrcode">▦ ساخت QR Code</a>
+            <a href="#" class="nav-link" data-tool="password">🔐 تولید رمز عبور</a>
+            <a href="#" class="nav-link" data-tool="calculator">🧮 ماشین حساب</a>
+            <a href="#" class="nav-link" data-tool="text">📝 ابزار متن</a>
+            <a href="#" class="nav-link" data-tool="counter">🔢 شمارش متن</a>
+
+            <p class="nav-title">حساب کاربری</p>
+            <a href="#" class="nav-link" data-tool="account">👤 حساب کاربری</a>
+            <a href="#" class="nav-link" data-tool="plans">⭐ پلن‌های اشتراک</a>
+            <a href="#" class="nav-link" data-tool="subscription">📅 اشتراک من</a>
+            <a href="#" class="nav-link" data-tool="payments">💳 پرداخت‌ها</a>
+
+            <p class="nav-title">خدمات کسب‌وکارها</p>
+            <a href="#" class="nav-link" data-tool="business">🏢 نسخه اختصاصی</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>VIRA TECH</span>
+            <small>نسخه 2.0</small>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h3 id="pageTitle">داشبورد</h3>
+                <p>به VIRA TOOLS خوش آمدید</p>
+            </div>
+
+            <div class="topbar-user">
+                <span class="user-avatar">V</span>
+                <span id="headerUsername">کاربر مهمان</span>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- Dashboard -->
+            <section class="tool-section active" id="dashboard">
+                <div class="welcome-card">
+                    <div>
+                        <h2>به دنیای ابزارهای ویرا خوش آمدید 🚀</h2>
+                        <p>ابزارهای کاربردی و هوشمند برای انجام سریع‌تر کارهای روزمره</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>🛠️</span>
+                        <h3>5+</h3>
+                        <p>ابزار کاربردی</p>
+                    </div>
+                    <div class="stat-card">
+                        <span>⭐</span>
+                        <h3>2</h3>
+                        <p>نوع اشتراک</p>
+                    </div>
+                    <div class="stat-card">
+                        <span>⚡</span>
+                        <h3>24/7</h3>
+                        <p>دسترسی به ابزارها</p>
+                    </div>
+                </div>
+
+                <h3 class="section-heading">ابزارهای موجود</h3>
+
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h3>▦ ساخت QR Code</h3>
+                        <p>تبدیل لینک و متن به کد QR</p>
+                        <button class="primary-btn" data-open-tool="qrcode">ورود به ابزار</button>
+                    </div>
+
+                    <div class="tool-card">
+                        <h3>🔐 تولید رمز عبور</h3>
+                        <p>ساخت رمزهای عبور تصادفی و امن</p>
+                        <button class="primary-btn" data-open-tool="password">ورود به ابزار</button>
+                    </div>
+
+                    <div class="tool-card">
+                        <h3>🧮 ماشین حساب</h3>
+                        <p>محاسبات سریع و آسان</p>
+                        <button class="primary-btn" data-open-tool="calculator">ورود به ابزار</button>
+                    </div>
+
+                    <div class="tool-card">
+                        <h3>📝 ابزار متن</h3>
+                        <p>ویرایش و تبدیل متن</p>
+                        <button class="primary-btn" data-open-tool="text">ورود به ابزار</button>
+                    </div>
+
+                    <div class="tool-card">
+                        <h3>🔢 شمارش متن</h3>
+                        <p>محاسبه تعداد کلمات و حروف</p>
+                        <button class="primary-btn" data-open-tool="counter">ورود به ابزار</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QR Code -->
+            <section class="tool-section" id="qrcode">
+                <div class="panel">
+                    <h2>▦ ساخت QR Code</h2>
+                    <p>لینک یا متن موردنظر خود را وارد کنید.</p>
+
+                    <input type="text" id="qrInput" placeholder="لینک یا متن را وارد کنید">
+
+                    <button class="primary-btn" id="generateQR">ساخت QR Code</button>
+
+                    <div id="qrResult"></div>
+                </div>
+            </section>
+
+            <!-- Password -->
+            <section class="tool-section" id="password">
+                <div class="panel">
+                    <h2>🔐 تولید رمز عبور</h2>
+                    <p>رمز عبور دلخواه خود را بسازید.</p>
+
+                    <label for="passwordLength">طول رمز عبور</label>
+                    <input type="number" id="passwordLength" min="4" max="64" value="16">
+
+                    <div class="options">
+                        <label><input type="checkbox" id="includeUpper" checked> حروف بزرگ</label>
+                        <label><input type="checkbox" id="includeLower" checked> حروف کوچک</label>
+                        <label><input type="checkbox" id="includeNumbers" checked> اعداد</label>
+                        <label><input type="checkbox" id="includeSymbols" checked> نمادها</label>
+                    </div>
+
+                    <button class="primary-btn" id="generatePassword">تولید رمز عبور</button>
+
+                    <div id="passwordResult"></div>
+                    <button class="secondary-btn" id="copyPassword">کپی رمز عبور</button>
+                </div>
+            </section>
+
+            <!-- Calculator -->
+            <section class="tool-section" id="calculator">
+                <div class="panel">
+                    <h2>🧮 ماشین حساب</h2>
+
+                    <div class="calculator">
+                        <input type="text" id="calcDisplay" readonly>
+
+                        <div class="calculator-buttons">
+                            <button data-calc="clear">C</button>
+                            <button data-calc="delete">DEL</button>
+                            <button data-calc="/">÷</button>
+                            <button data-calc="*">×</button>
+
+                            <button data-calc="7">7</button>
+                            <button data-calc="8">8</button>
+                            <button data-calc="9">9</button>
+                            <button data-calc="-">−</button>
+
+                            <button data-calc="4">4</button>
+                            <button data-calc="5">5</button>
+                            <button data-calc="6">6</button>
+                            <button data-calc="+">+</button>
+
+                            <button data-calc="1">1</button>
+                            <button data-calc="2">2</button>
+                            <button data-calc="3">3</button>
+                            <button data-calc="=" class="equal">=</button>
+
+                            <button data-calc="0" class="zero">0</button>
+                            <button data-calc=".">.</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Text Editor -->
+            <section class="tool-section" id="text">
+                <div class="panel">
+                    <h2>📝 ابزار ویرایش متن</h2>
+                    <p>متن خود را وارد کنید و عملیات موردنظر را انجام دهید.</p>
+
+                    <textarea id="textEditor" rows="8" placeholder="متن خود را اینجا بنویسید..."></textarea>
+
+                    <div class="button-group">
+                        <button class="primary-btn" id="upperText">حروف بزرگ</button>
+                        <button class="primary-btn" id="lowerText">حروف کوچک</button>
+                        <button class="primary-btn" id="removeSpaces">حذف فاصله اضافی</button>
+                        <button class="secondary-btn" id="clearText">پاک کردن</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Text Counter -->
+            <section class="tool-section" id="counter">
+                <div class="panel">
+                    <h2>🔢 شمارش متن</h2>
+                    <p>متن را وارد کنید تا آمار آن نمایش داده شود.</p>
+
+                    <textarea id="counterInput" rows="8" placeholder="متن خود را وارد کنید..."></textarea>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3 id="wordCount">0</h3>
+                            <p>تعداد کلمات</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="charCount">0</h3>
+                            <p>تعداد حروف</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="sentenceCount">0</h3>
+                            <p>تعداد جملات</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="paragraphCount">0</h3>
+                            <p>تعداد پاراگراف‌ها</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Account -->
+            <section class="tool-section" id="account">
+                <div class="panel">
+                    <h2>👤 حساب کاربری</h2>
+                    <p>برای استفاده از امکانات حساب کاربری، وارد شوید یا ثبت‌نام کنید.</p>
+
+                    <div id="authArea">
+                        <div class="form-group">
+                            <label for="authName">نام و نام خانوادگی</label>
+                            <input type="text" id="authName" placeholder="نام شما">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="authEmail">ایمیل</label>
+                            <input type="email" id="authEmail" placeholder="example@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="authPassword">رمز عبور</label>
+                            <input type="password" id="authPassword" placeholder="رمز عبور">
+                        </div>
+
+                        <div class="button-group">
+                            <button class="primary-btn" id="registerBtn">ثبت‌نام</button>
+                            <button class="secondary-btn" id="loginBtn">ورود</button>
+                        </div>
+                    </div>
+
+                    <div id="profileArea" hidden>
+                        <h3>اطلاعات پروفایل</h3>
+                        <p>نام: <strong id="profileName">-</strong></p>
+                        <p>ایمیل: <strong id="profileEmail">-</strong></p>
+                        <p>نوع حساب: <strong id="profilePlan">رایگان</strong></p>
+                        <button class="secondary-btn" id="logoutBtn">خروج از حساب</button>
+                    </div>
+
+                    <p class="notice">
+                        این بخش در حال حاضر نمایشی است. ورود و ثبت‌نام واقعی پس از راه‌اندازی سرور فعال می‌شود.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Plans -->
+            <section class="tool-section" id="plans">
+                <div class="panel">
+                    <h2>⭐ پلن‌های اشتراک VIRA TOOLS</h2>
+                    <p>با توجه به نیاز خود یکی از پلن‌ها را انتخاب کنید.</p>
+
+                    <div class="plans-grid">
+                        <div class="plan-card">
+                            <h3>پلن رایگان</h3>
+                            <h2>رایگان</h2>
+                            <ul>
+                                <li>دسترسی به ابزارهای پایه</li>
+                                <li>استفاده محدود از امکانات</li>
+                                <li>بدون هزینه اشتراک</li>
+                            </ul>
+                            <button class="secondary-btn" data-plan="free">انتخاب پلن رایگان</button>
+                        </div>
+
+                        <div class="plan-card featured">
+                            <h3>پلن حرفه‌ای</h3>
+                            <h2>اشتراک ویژه</h2>
+                            <ul>
+                                <li>دسترسی به امکانات پیشرفته</li>
+                                <li>ابزارهای حرفه‌ای</li>
+                                <li>اولویت در دریافت امکانات جدید</li>
+                                <li>پشتیبانی ویژه</li>
+                            </ul>
+                            <button class="primary-btn" data-plan="pro">انتخاب پلن حرفه‌ای</button>
+                        </div>
+                    </div>
+
+                    <p class="notice">قیمت‌گذاری و فعال‌سازی اشتراک پس از اتصال سامانه پرداخت انجام می‌شود.</p>
+                </div>
+            </section>
+
+            <!-- Subscription -->
+            <section class="tool-section" id="subscription">
+                <div class="panel">
+                    <h2>📅 اشتراک من</h2>
+
+                    <div class="subscription-card">
+                        <p>پلن فعلی شما:</p>
+                        <h2 id="currentPlan">رایگان</h2>
+                        <p>وضعیت اشتراک: <strong id="subscriptionStatus">فعال</strong></p>
+                        <p>تاریخ پایان: <strong id="subscriptionEnd">-</strong></p>
+                    </div>
+
+                    <button class="primary-btn" data-open-tool="plans">مشاهده پلن‌ها</button>
+                </div>
+            </section>
+
+            <!-- Payments -->
+            <section class="tool-section" id="payments">
+                <div class="panel">
+                    <h2>💳 بخش پرداخت‌ها</h2>
+                    <p>در این قسمت می‌توانید پرداخت‌های خود را مدیریت کنید.</p>
+
+                    <div class="payment-placeholder">
+                        <h3>درگاه پرداخت به‌زودی فعال می‌شود</h3>
+                        <p>پس از اتصال درگاه پرداخت، امکان خرید و تمدید اشتراک فراهم خواهد شد.</p>
+                    </div>
+
+                    <h3 class="section-heading">تاریخچه پرداخت‌ها</h3>
+                    <div id="paymentHistory">
+                        <p>هنوز پرداختی ثبت نشده است.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Business -->
+            <section class="tool-section" id="business">
+                <div class="panel">
+                    <h2>🏢 درخواست نسخه اختصاصی کسب‌وکار</h2>
+                    <p>اگر برای شرکت یا کسب‌وکار خود نرم‌افزار اختصاصی با برند خودتان می‌خواهید، درخواست خود را ثبت کنید.</p>
+
+                    <form id="businessForm">
+                        <div class="form-group">
+                            <label for="businessName">نام کسب‌وکار</label>
+                            <input type="text" id="businessName" required placeholder="نام شرکت یا کسب‌وکار">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="businessOwner">نام درخواست‌کننده</label>
+                            <input type="text" id="businessOwner" required placeholder="نام شما">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="businessPhone">شماره تماس</label>
+                            <input type="tel" id="businessPhone" required placeholder="شماره تماس">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="businessType">نوع کسب‌وکار</label>
+                            <select id="businessType" required>
+                                <option value="">انتخاب کنید</option>
+                                <option value="فروشگاه">فروشگاه</option>
+                                <option value="شرکت">شرکت</option>
+                                <option value="خدماتی">کسب‌وکار خدماتی</option>
+                                <option value="شخصی">استفاده شخصی</option>
+                                <option value="سایر">سایر</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="businessDescription">توضیحات و امکانات موردنیاز</label>
+                            <textarea id="businessDescription" rows="5" placeholder="توضیح دهید چه نرم‌افزاری نیاز دارید..."></textarea>
+                        </div>
+
+                        <button type="submit" class="primary-btn">ثبت درخواست</button>
+                    </form>
+
+                    <div id="businessMessage"></div>
+
+                    <p class="notice">
+                        درخواست‌ها فعلاً در همین مرورگر ذخیره می‌شوند. ارسال به سرور و پیگیری آنلاین در مرحله بک‌اند اضافه خواهد شد.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+
+        <div id="toast" class="toast"></div>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

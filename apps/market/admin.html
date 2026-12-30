@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIRA MARKET | پنل مدیریت</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Vazirmatn,sans-serif;background:#f3f5f9;color:#252a34}
+header{background:#202a40;color:white;padding:17px 24px;display:flex;justify-content:space-between}
+header a{color:white;text-decoration:none}
+.logo{font-size:21px;font-weight:900;color:#ff526e}
+.layout{display:flex;min-height:calc(100vh - 60px)}
+aside{width:230px;background:#182236;color:white;padding:20px 14px;flex-shrink:0}
+aside h3{color:#aebbd2;font-size:13px;margin:8px 10px 20px}
+.menu{display:block;width:100%;text-align:right;padding:13px;margin:6px 0;border-radius:9px;cursor:pointer;font-size:14px;color:white;background:transparent;border:0;font-family:inherit}
+.menu:hover,.menu.active{background:#e52245}
+main{flex:1;padding:28px;min-width:0}
+.page{display:none}
+.page.active{display:block}
+h1{font-size:24px;margin-bottom:8px}
+.subtitle{color:#8992a2;font-size:13px;margin-bottom:25px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:25px}
+.stat,.panel{background:white;border-radius:13px;padding:21px;box-shadow:0 3px 12px #00000006;margin-bottom:20px}
+.stat span{color:#7c8494;font-size:13px}
+.stat strong{display:block;font-size:25px;margin-top:12px}
+.panel h2{font-size:17px;margin-bottom:18px}
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+input,select{width:100%;padding:12px;border:1px solid #e0e3ea;border-radius:8px;font-family:inherit}
+button{font-family:inherit;border:0;cursor:pointer;border-radius:8px;padding:10px 17px;background:#e52245;color:white;font-weight:bold}
+button:hover{opacity:.88}
+.submit{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{text-align:right;padding:13px 10px;border-bottom:1px solid #eee;font-size:13px}
+th{background:#f8f9fb;color:#667085}
+.table-wrap{overflow:auto}
+.delete{background:#fff0f1;color:#d62845;padding:7px 11px}
+.edit{background:#eef4ff;color:#315fc0;padding:7px 11px}
+.empty{text-align:center;padding:25px;color:#888}
+@media(max-width:750px){
+.layout{display:block}
+aside{width:100%;display:flex;overflow-x:auto;padding:9px}
+aside h3{display:none}
+.menu{white-space:nowrap;width:auto;margin:0 3px}
+main{padding:15px}
+.stats{grid-template-columns:1fr}
+.form{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">VIRA MARKET | ADMIN</div>
+  <a href="/">مشاهده فروشگاه ↗</a>
+</header>
+
+<div class="layout">
+<aside>
+  <h3>مدیریت فروشگاه</h3>
+  <button class="menu active" data-page="dashboard">📊 داشبورد</button>
+  <button class="menu" data-page="products">📦 مدیریت محصولات</button>
+  <button class="menu" data-page="orders">🛍️ سفارش‌ها</button>
+  <button class="menu" data-page="sellers">👥 فروشندگان</button>
+  <button class="menu" data-page="customers">👤 مشتریان</button>
+</aside>
+
+<main>
+
+<section class="page active" id="dashboard">
+  <h1>داشبورد مدیریت</h1>
+  <p class="subtitle">به پنل مدیریت VIRA MARKET خوش آمدید.</p>
+  <div class="stats">
+    <div class="stat"><span>تعداد محصولات</span><strong id="totalProducts">۰</strong></div>
+    <div class="stat"><span>محصولات موجود</span><strong id="availableProducts">۰</strong></div>
+    <div class="stat"><span>تعداد سفارش‌ها</span><strong id="totalOrders">۰</strong></div>
+  </div>
+  <div class="panel">
+    <h2>خلاصه فروشگاه</h2>
+    <p>از منوی کناری برای مدیریت بخش‌های مختلف استفاده کنید.</p>
+  </div>
+</section>
+
+<section class="page" id="products">
+  <h1>مدیریت محصولات</h1>
+  <p class="subtitle">افزودن، ویرایش و حذف محصولات</p>
+  <div class="panel">
+    <h2>➕ افزودن محصول جدید</h2>
+    <form id="productForm" class="form">
+      <input id="productName" placeholder="نام محصول" required>
+      <input id="productPrice" type="number" min="0" placeholder="قیمت به تومان" required>
+      <input id="productStock" type="number" min="0" placeholder="تعداد موجودی" required>
+      <select id="productCategory" required>
+        <option value="">انتخاب دسته‌بندی</option>
+        <option>موبایل و دیجیتال</option>
+        <option>لپ‌تاپ و کامپیوتر</option>
+        <option>مد و پوشاک</option>
+        <option>زیبایی و سلامت</option>
+        <option>خانه و آشپزخانه</option>
+        <option>بازی و سرگرمی</option>
+        <option>سایر</option>
+      </select>
+      <button class="submit" type="submit" id="productSubmit">ثبت محصول</button>
+      <button class="submit" type="button" id="cancelEdit" hidden>لغو ویرایش</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>📦 فهرست محصولات</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>نام</th><th>دسته‌بندی</th><th>قیمت</th><th>موجودی</th><th>عملیات</th></tr></thead>
+        <tbody id="productList"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="orders">
+  <h1>مدیریت سفارش‌ها</h1>
+  <p class="subtitle">فهرست سفارش‌های ثبت‌شده</p>
+  <div class="panel">
+    <h2>🛍️ سفارش‌ها</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>شماره سفارش</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+        <tbody id="orderList"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="sellers">
+  <h1>مدیریت فروشندگان</h1>
+  <p class="subtitle">ثبت و مدیریت فروشندگان</p>
+  <div class="panel">
+    <h2>➕ افزودن فروشنده</h2>
+    <form id="sellerForm" class="form">
+      <input id="sellerName" placeholder="نام فروشنده" required>
+      <input id="sellerPhone" placeholder="شماره تماس" required>
+      <button class="submit" type="submit">ثبت فروشنده</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>فهرست فروشندگان</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>نام فروشنده</th><th>شماره تماس</th><th>عملیات</th></tr></thead>
+        <tbody id="sellerList"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="customers">
+  <h1>مدیریت مشتریان</h1>
+  <p class="subtitle">ثبت و مدیریت مشتریان</p>
+  <div class="panel">
+    <h2>➕ افزودن مشتری</h2>
+    <form id="customerForm" class="form">
+      <input id="customerName" placeholder="نام مشتری" required>
+      <input id="customerPhone" placeholder="شماره تماس" required>
+      <button class="submit" type="submit">ثبت مشتری</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>فهرست مشتریان</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>نام مشتری</th><th>شماره تماس</th><th>عملیات</th></tr></thead>
+        <tbody id="customerList"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+"use strict";
+
+const KEY = {
+  products:"vira_market_products",
+  sellers:"vira_market_sellers",
+  customers:"vira_market_customers",
+  orders:"vira_market_orders"
+};
+
+function load(key){
+  try {
+    const data = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch(error) {
+    return [];
+  }
+}
+
+function save(key,data){
+  localStorage.setItem(key,JSON.stringify(data));
+}
+
+let products = load(KEY.products);
+let sellers = load(KEY.sellers);
+let customers = load(KEY.customers);
+let orders = load(KEY.orders);
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+const number = n => Number(n || 0).toLocaleString("fa-IR");
+
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+/* Navigation */
+document.querySelectorAll(".menu").forEach(button => {
+  button.addEventListener("click", function(){
+    const target = this.getAttribute("data-page");
+    const page = $(target);
+
+    if(!page) return;
+
+    document.querySelectorAll(".menu").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    document.querySelectorAll(".page").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    this.classList.add("active");
+    page.classList.add("active");
+  });
+});
+
+/* Dashboard */
+function renderDashboard(){
+  $("totalProducts").textContent = number(products.length);
+  $("availableProducts").textContent =
+    number(products.filter(p => Number(p.stock) > 0).length);
+  $("totalOrders").textContent = number(orders.length);
+}
+
+/* Products */
+function renderProducts(){
+  $("productList").innerHTML = products.length
+    ? products.map(p => `
+      <tr>
+        <td>${safe(p.name)}</td>
+        <td>${safe(p.category)}</td>
+        <td>${number(p.price)} تومان</td>
+        <td>${number(p.stock)}</td>
+        <td>
+          <button class="edit" data-edit="${safe(p.id)}">ویرایش</button>
+          <button class="delete" data-delete="${safe(p.id)}">حذف</button>
+        </td>
+      </tr>
+    `).join("")
+    : '<tr><td colspan="5" class="empty">هنوز محصولی ثبت نشده است.</td></tr>';
+
+  $("productList").querySelectorAll("[data-edit]").forEach(button => {
+    button.addEventListener("click", () => editProduct(button.dataset.edit));
+  });
+
+  $("productList").querySelectorAll("[data-delete]").forEach(button => {
+    button.addEventListener("click", () => deleteProduct(button.dataset.delete));
+  });
+
+  renderDashboard();
+}
+
+$("productForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const data = {
+    name:$("productName").value.trim(),
+    price:Number($("productPrice").value),
+    stock:Number($("productStock").value),
+    category:$("productCategory").value
+  };
+
+  if(!data.name || data.price < 0 || data.stock < 0 || !data.category) return;
+
+  if(editingId){
+    products = products.map(p => p.id === editingId ? {...p,...data} : p);
+  } else {
+    products.push({id:Date.now().toString(),...data});
+  }
+
+  save(KEY.products,products);
+  resetProductForm();
+  renderProducts();
+  alert("محصول ذخیره شد.");
+});
+
+function editProduct(id){
+  const product = products.find(p => p.id === id);
+  if(!product) return;
+
+  editingId = id;
+  $("productName").value = product.name;
+  $("productPrice").value = product.price;
+  $("productStock").value = product.stock;
+  $("productCategory").value = product.category;
+  $("productSubmit").textContent = "ذخیره تغییرات";
+  $("cancelEdit").hidden = false;
+  $("productForm").scrollIntoView({behavior:"smooth"});
+}
+
+function deleteProduct(id){
+  if(!confirm("محصول حذف شود؟")) return;
+  products = products.filter(p => p.id !== id);
+  save(KEY.products,products);
+  resetProductForm();
+  renderProducts();
+}
+
+function resetProductForm(){
+  editingId = null;
+  $("productForm").reset();
+  $("productSubmit").textContent = "ثبت محصول";
+  $("cancelEdit").hidden = true;
+}
+
+$("cancelEdit").addEventListener("click",resetProductForm);
+
+/* Sellers */
+function renderSellers(){
+  $("sellerList").innerHTML = sellers.length
+    ? sellers.map(s => `
+      <tr>
+        <td>${safe(s.name)}</td>
+        <td>${safe(s.phone)}</td>
+        <td><button class="delete" data-seller-delete="${safe(s.id)}">حذف</button></td>
+      </tr>
+    `).join("")
+    : '<tr><td colspan="3" class="empty">فروشنده‌ای ثبت نشده است.</td></tr>';
+
+  $("sellerList").querySelectorAll("[data-seller-delete]").forEach(button => {
+    button.addEventListener("click",() => {
+      if(!confirm("فروشنده حذف شود؟")) return;
+      sellers = sellers.filter(s => s.id !== button.dataset.sellerDelete);
+      save(KEY.sellers,sellers);
+      renderSellers();
+    });
+  });
+}
+
+$("sellerForm").addEventListener("submit",event => {
+  event.preventDefault();
+  sellers.push({
+    id:Date.now().toString(),
+    name:$("sellerName").value.trim(),
+    phone:$("sellerPhone").value.trim()
+  });
+  save(KEY.sellers,sellers);
+  $("sellerForm").reset();
+  renderSellers();
+  alert("فروشنده ثبت شد.");
+});
+
+/* Customers */
+function renderCustomers(){
+  $("customerList").innerHTML = customers.length
+    ? customers.map(c => `
+      <tr>
+        <td>${safe(c.name)}</td>
+        <td>${safe(c.phone)}</td>
+        <td><button class="delete" data-customer-delete="${safe(c.id)}">حذف</button></td>
+      </tr>
+    `).join("")
+    : '<tr><td colspan="3" class="empty">مشتری‌ای ثبت نشده است.</td></tr>';
+
+  $("customerList").querySelectorAll("[data-customer-delete]").forEach(button => {
+    button.addEventListener("click",() => {
+      if(!confirm("مشتری حذف شود؟")) return;
+      customers = customers.filter(c => c.id !== button.dataset.customerDelete);
+      save(KEY.customers,customers);
+      renderCustomers();
+    });
+  });
+}
+
+$("customerForm").addEventListener("submit",event => {
+  event.preventDefault();
+  customers.push({
+    id:Date.now().toString(),
+    name:$("customerName").value.trim(),
+    phone:$("customerPhone").value.trim()
+  });
+  save(KEY.customers,customers);
+  $("customerForm").reset();
+  renderCustomers();
+  alert("مشتری ثبت شد.");
+});
+
+/* Orders */
+function renderOrders(){
+  $("orderList").innerHTML = orders.length
+    ? orders.map(o => `
+      <tr>
+        <td>${safe(o.id)}</td>
+        <td>${safe(o.customer || "-")}</td>
+        <td>${number(o.total)} تومان</td>
+        <td>${safe(o.status || "در انتظار")}</td>
+        <td><button class="edit" data-order="${safe(o.id)}">تغییر وضعیت</button></td>
+      </tr>
+    `).join("")
+    : '<tr><td colspan="5" class="empty">هنوز سفارشی ثبت نشده است.</td></tr>';
+
+  $("orderList").querySelectorAll("[data-order]").forEach(button => {
+    button.addEventListener("click",() => {
+      const order = orders.find(o => String(o.id) === button.dataset.order);
+      if(!order) return;
+
+      const statuses = ["در انتظار","در حال پردازش","ارسال شده","تحویل شده","لغو شده"];
+      const current = statuses.indexOf(order.status);
+      order.status = statuses[(current + 1) % statuses.length];
+
+      save(KEY.orders,orders);
+      renderOrders();
+    });
+  });
+
+  renderDashboard();
+}
+
+/* Initial rendering */
+renderProducts();
+renderSellers();
+renderCustomers();
+renderOrders();
+</script>
+
+</body>
+</html>

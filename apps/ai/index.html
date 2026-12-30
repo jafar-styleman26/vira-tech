@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIRA AI | دستیار هوشمند</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">V</div>
+            <div>
+                <h2>VIRA AI</h2>
+                <span>دستیار هوشمند ویرا تک</span>
+            </div>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+            + گفتگوی جدید
+        </button>
+
+        <div class="sidebar-title">ابزارهای هوشمند</div>
+
+        <nav>
+            <button class="nav-link active" data-mode="chat">💬 گفتگوی هوشمند</button>
+            <button class="nav-link" data-mode="content">✍️ تولید محتوا</button>
+            <button class="nav-link" data-mode="caption">📱 تولید کپشن</button>
+            <button class="nav-link" data-mode="ideas">💡 ایده‌پردازی</button>
+            <button class="nav-link" data-mode="summary">📄 خلاصه‌سازی متن</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="ai-status">
+                <span class="status-dot"></span>
+                <span>VIRA AI آماده است</span>
+            </div>
+            <small>VIRA TECH · Version 1.0</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1 id="modeTitle">گفتگوی هوشمند</h1>
+                <p>دستیار دیجیتال شما برای انجام کارهای روزمره</p>
+            </div>
+            <div class="topbar-logo">V</div>
+        </header>
+
+        <section class="workspace">
+
+            <div class="welcome" id="welcome">
+                <div class="welcome-icon">✦</div>
+                <span class="welcome-label">WELCOME TO VIRA AI</span>
+                <h2>سلام! چطور می‌تونم کمکت کنم؟</h2>
+                <p>سؤالت رو بنویس یا یکی از ابزارهای هوشمند رو انتخاب کن.</p>
+
+                <div class="suggestions">
+                    <button data-prompt="برای کسب‌وکارم یک برنامه بازاریابی بنویس.">
+                        📈 برنامه بازاریابی
+                    </button>
+                    <button data-prompt="۱۰ ایده برای تولید محتوا پیشنهاد بده.">
+                        💡 ایده تولید محتوا
+                    </button>
+                    <button data-prompt="یک متن تبلیغاتی حرفه‌ای برای خدماتم بنویس.">
+                        ✍️ متن تبلیغاتی
+                    </button>
+                    <button data-prompt="این متن را برایم خلاصه کن.">
+                        📄 خلاصه‌سازی
+                    </button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages"></div>
+
+            <div class="composer-area">
+                <div class="composer">
+                    <textarea id="userInput" rows="1"
+                        placeholder="پیام خود را برای VIRA AI بنویس..."></textarea>
+
+                    <button id="sendBtn" title="ارسال پیام">
+                        ➤
+                    </button>
+                </div>
+
+                <div class="composer-footer">
+                    <span>VIRA AI · دستیار هوشمند ویرا تک</span>
+                    <span>برای ارسال Enter را بزن</span>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

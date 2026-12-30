@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1c">
+    <title>VIRA DOCS | مدیریت اسناد</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">V</div>
+            <div>
+                <h2>VIRA DOCS</h2>
+                <small>Document Management</small>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">▦ داشبورد</a>
+            <a href="#documents" class="nav-link">▤ اسناد</a>
+            <a href="#customers" class="nav-link">♙ مشتریان</a>
+            <a href="#new-document" class="nav-link">＋ سند جدید</a>
+            <a href="#settings" class="nav-link">⚙ تنظیمات</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <strong>VIRA TECH</strong>
+            <small>نسخه 1.0</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">داشبورد</h1>
+                <p>سیستم مدیریت اسناد و فاکتورها</p>
+            </div>
+            <button class="primary-btn" id="quickCreate">
+                ＋ ایجاد سند جدید
+            </button>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-section active">
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>تعداد کل اسناد</span>
+                    <h2 id="totalDocuments">۰</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>فاکتورهای صادر شده</span>
+                    <h2 id="totalInvoices">۰</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>تعداد مشتریان</span>
+                    <h2 id="totalCustomers">۰</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>مجموع مبالغ اسناد</span>
+                    <h2 id="totalAmount">۰</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>آخرین اسناد</h3>
+                    <a href="#documents">مشاهده همه</a>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>شماره سند</th>
+                                <th>نوع سند</th>
+                                <th>مشتری</th>
+                                <th>تاریخ</th>
+                                <th>مبلغ</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentDocumentsTable">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    هنوز سندی ثبت نشده است.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- DOCUMENTS -->
+        <section id="documents" class="page-section">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>مدیریت اسناد</h3>
+                    <button class="primary-btn" id="createDocument">
+                        ＋ سند جدید
+                    </button>
+                </div>
+
+                <div class="toolbar">
+                    <input type="search" id="documentSearch"
+                           placeholder="جست‌وجوی شماره سند یا مشتری...">
+
+                    <select id="documentFilter">
+                        <option value="all">همه اسناد</option>
+                        <option value="invoice">فاکتور فروش</option>
+                        <option value="proforma">پیش‌فاکتور</option>
+                        <option value="contract">قرارداد</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>شماره سند</th>
+                                <th>نوع سند</th>
+                                <th>مشتری</th>
+                                <th>تاریخ</th>
+                                <th>مبلغ نهایی</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="documentsTable">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    سندی برای نمایش وجود ندارد.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section id="customers" class="page-section">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>مدیریت مشتریان</h3>
+                    <button class="primary-btn" id="addCustomer">
+                        ＋ مشتری جدید
+                    </button>
+                </div>
+
+                <div class="toolbar">
+                    <input type="search" id="customerSearch"
+                           placeholder="جست‌وجوی نام یا شماره تماس...">
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>نام مشتری</th>
+                                <th>شماره تماس</th>
+                                <th>شناسه / کد ملی</th>
+                                <th>آدرس</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTable">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    هنوز مشتری ثبت نشده است.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- NEW DOCUMENT -->
+        <section id="new-document" class="page-section">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>ایجاد سند جدید</h3>
+                </div>
+
+                <form id="documentForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>نوع سند</label>
+                            <select id="documentType" required>
+                                <option value="invoice">فاکتور فروش</option>
+                                <option value="proforma">پیش‌فاکتور</option>
+                                <option value="contract">قرارداد</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>مشتری</label>
+                            <select id="documentCustomer" required>
+                                <option value="">انتخاب مشتری</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>تاریخ سند</label>
+                            <input type="date" id="documentDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>شماره سند</label>
+                            <input type="text" id="documentNumber"
+                                   placeholder="خودکار تولید می‌شود" readonly>
+                        </div>
+
+                    </div>
+
+                    <div class="products-section">
+                        <div class="panel-header">
+                            <h3>اقلام سند</h3>
+                            <button type="button" class="secondary-btn"
+                                    id="addItem">
+                                ＋ افزودن ردیف
+                            </button>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>شرح کالا یا خدمات</th>
+                                        <th>تعداد</th>
+                                        <th>قیمت واحد (تومان)</th>
+                                        <th>مبلغ کل</th>
+                                        <th>حذف</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="itemsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="totals-box">
+
+                        <div>
+                            <label>تخفیف (تومان)</label>
+                            <input type="number" id="discount"
+                                   min="0" value="0">
+                        </div>
+
+                        <div>
+                            <label>مالیات (درصد)</label>
+                            <input type="number" id="taxRate"
+                                   min="0" max="100" value="0">
+                        </div>
+
+                        <div class="total-line">
+                            <span>جمع کل:</span>
+                            <strong id="subtotal">۰ تومان</strong>
+                        </div>
+
+                        <div class="total-line">
+                            <span>مبلغ تخفیف:</span>
+                            <strong id="discountAmount">۰ تومان</strong>
+                        </div>
+
+                        <div class="total-line">
+                            <span>مبلغ مالیات:</span>
+                            <strong id="taxAmount">۰ تومان</strong>
+                        </div>
+
+                        <div class="total-line final-total">
+                            <span>مبلغ نهایی:</span>
+                            <strong id="finalTotal">۰ تومان</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>توضیحات</label>
+                        <textarea id="documentDescription"
+                                  rows="3"
+                                  placeholder="توضیحات تکمیلی سند..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-btn">
+                            ثبت سند
+                        </button>
+                        <button type="reset" class="secondary-btn"
+                                id="resetDocument">
+                            پاک کردن فرم
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings" class="page-section">
+
+            <div class="panel">
+                <h3>تنظیمات و پشتیبان‌گیری</h3>
+
+                <div class="settings-content">
+                    <div>
+                        <h4>پشتیبان‌گیری از اطلاعات</h4>
+                        <p>ذخیره اطلاعات مشتریان و اسناد در فایل JSON</p>
+                        <button class="primary-btn" id="exportBackup">
+                            دریافت نسخه پشتیبان
+                        </button>
+                    </div>
+
+                    <div>
+                        <h4>بازیابی اطلاعات</h4>
+                        <p>بازیابی اطلاعات از فایل پشتیبان قبلی</p>
+                        <input type="file" id="backupFile"
+                               accept=".json,application/json">
+                        <button class="secondary-btn" id="importBackup">
+                            بازیابی نسخه پشتیبان
+                        </button>
+                    </div>
+
+                    <div>
+                        <h4>اطلاعات نرم‌افزار</h4>
+                        <p>VIRA DOCS نسخه 1.0</p>
+                        <p>توسعه‌یافته توسط VIRA TECH</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 VIRA TECH | تمام حقوق محفوظ است.
+        </footer>
+
+    </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">عنوان</h3>
+            <button id="closeModal" type="button">×</button>
+        </div>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIRA CRM 2.0 | مدیریت مشتریان</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>VIRA <span>CRM</span></h2>
+            <small>Customer Relationship Management</small>
+            <span class="version">VERSION 2.0</span>
+        </div>
+
+        <nav>
+            <a href="#" class="active" data-page="dashboard">داشبورد</a>
+            <a href="#" data-page="customers">مدیریت مشتریان</a>
+            <a href="#" data-page="followups">پیگیری‌ها</a>
+            <a href="#" data-page="activities">سابقه فعالیت‌ها</a>
+            <a href="#" data-page="reports">گزارش‌ها</a>
+            <a href="#" data-page="settings">تنظیمات و پشتیبان‌گیری</a>
+        </nav>
+
+        <div class="sidebar-footer">VIRA TECH © 2026</div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <h2 id="pageTitle">داشبورد</h2>
+                <p>سیستم مدیریت ارتباط با مشتریان ویرا</p>
+            </div>
+            <button class="primary-btn" id="addCustomerBtn">+ افزودن مشتری</button>
+        </header>
+
+        <!-- Dashboard -->
+        <section class="page active" id="dashboard">
+            <div class="stats">
+                <div class="stat-card">
+                    <span>کل مشتریان</span>
+                    <h2 id="totalCustomers">۰</h2>
+                </div>
+                <div class="stat-card">
+                    <span>مشتریان فعال</span>
+                    <h2 id="activeCustomers">۰</h2>
+                </div>
+                <div class="stat-card">
+                    <span>در حال مذاکره</span>
+                    <h2 id="negotiatingCustomers">۰</h2>
+                </div>
+                <div class="stat-card">
+                    <span>پیگیری‌های امروز</span>
+                    <h2 id="todayFollowups">۰</h2>
+                </div>
+            </div>
+
+            <div class="stats stats-secondary">
+                <div class="stat-card">
+                    <span>پیگیری‌های عقب‌افتاده</span>
+                    <h2 id="overdueFollowups">۰</h2>
+                </div>
+                <div class="stat-card">
+                    <span>کل فعالیت‌ها</span>
+                    <h2 id="totalActivities">۰</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>پیگیری‌های نزدیک</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>مشتری</th>
+                                <th>شماره تماس</th>
+                                <th>تاریخ پیگیری</th>
+                                <th>وضعیت</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardFollowups"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>آخرین مشتریان</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>نام مشتری</th>
+                                <th>شماره تماس</th>
+                                <th>وضعیت</th>
+                                <th>تاریخ ثبت</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentCustomers"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customers -->
+        <section class="page" id="customers">
+            <div class="panel">
+                <div class="toolbar">
+                    <input type="search" id="customerSearch" placeholder="جست‌وجوی نام یا شماره تماس...">
+                    <select id="statusFilter">
+                        <option value="">همه وضعیت‌ها</option>
+                        <option value="new">مشتری جدید</option>
+                        <option value="negotiating">در حال مذاکره</option>
+                        <option value="active">مشتری فعال</option>
+                        <option value="lost">از دست‌رفته</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>نام مشتری</th>
+                                <th>شماره تماس</th>
+                                <th>کسب‌وکار</th>
+                                <th>وضعیت</th>
+                                <th>پیگیری بعدی</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Followups -->
+        <section class="page" id="followups">
+            <div class="panel">
+                <h3>فهرست پیگیری‌ها</h3>
+                <div class="toolbar">
+                    <select id="followupFilter">
+                        <option value="">همه پیگیری‌ها</option>
+                        <option value="overdue">عقب‌افتاده</option>
+                        <option value="today">امروز</option>
+                        <option value="upcoming">آینده</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>مشتری</th>
+                                <th>شماره تماس</th>
+                                <th>موضوع پیگیری</th>
+                                <th>تاریخ پیگیری</th>
+                                <th>وضعیت</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="followupsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activities -->
+        <section class="page" id="activities">
+            <div class="panel">
+                <div class="toolbar">
+                    <h3>سابقه تماس‌ها و جلسات</h3>
+                    <button class="primary-btn" id="addActivityBtn">+ ثبت فعالیت جدید</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>مشتری</th>
+                                <th>نوع فعالیت</th>
+                                <th>موضوع</th>
+                                <th>تاریخ</th>
+                                <th>توضیحات</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activitiesTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports -->
+        <section class="page" id="reports">
+            <div class="stats">
+                <div class="stat-card">
+                    <span>کل مشتریان</span>
+                    <h2 id="reportTotal">۰</h2>
+                </div>
+                <div class="stat-card">
+                    <span>مشتریان فعال</span>
+                    <h2 id="reportActive">۰</h2>
+                </div>
+                <div class="stat-card">
+                    <span>مشتریان از دست‌رفته</span>
+                    <h2 id="reportLost">۰</h2>
+                </div>
+                <div class="stat-card">
+                    <span>کل فعالیت‌ها</span>
+                    <h2 id="reportActivities">۰</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>گزارش وضعیت مشتریان</h3>
+                <div id="reportBreakdown"></div>
+            </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="page" id="settings">
+            <div class="panel">
+                <h3>مدیریت اطلاعات</h3>
+                <p class="setting-description">
+                    از اطلاعات مشتریان و فعالیت‌های خود نسخه پشتیبان تهیه کنید.
+                </p>
+
+                <div class="settings-actions">
+                    <button class="primary-btn" id="exportBackup">
+                        دانلود نسخه پشتیبان
+                    </button>
+
+                    <label class="secondary-btn upload-btn" for="backupFile">
+                        بازیابی نسخه پشتیبان
+                    </label>
+
+                    <input type="file" id="backupFile" accept=".json,application/json" hidden>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>خروجی اطلاعات مشتریان</h3>
+                <p class="setting-description">
+                    دریافت فهرست مشتریان در قالب فایل CSV.
+                </p>
+                <button class="primary-btn" id="exportCustomers">
+                    خروجی مشتریان
+                </button>
+            </div>
+
+            <div class="panel">
+                <h3>درباره نرم‌افزار</h3>
+                <p class="setting-description">
+                    VIRA CRM نسخه 2.0
+                    <br>
+                    طراحی و توسعه توسط VIRA TECH
+                </p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Customer Modal -->
+<div class="modal" id="customerModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modalTitle">افزودن مشتری جدید</h3>
+            <button type="button" id="closeModal" class="close-btn">×</button>
+        </div>
+
+        <form id="customerForm">
+            <input type="hidden" id="customerId">
+
+            <label>نام و نام خانوادگی *</label>
+            <input id="customerName" required placeholder="نام مشتری">
+
+            <label>شماره تماس *</label>
+            <input id="customerPhone" required type="tel" placeholder="شماره تماس">
+
+            <label>نام کسب‌وکار</label>
+            <input id="customerBusiness" placeholder="نام شرکت یا فروشگاه">
+
+            <label>وضعیت مشتری</label>
+            <select id="customerStatus">
+                <option value="new">مشتری جدید</option>
+                <option value="negotiating">در حال مذاکره</option>
+                <option value="active">مشتری فعال</option>
+                <option value="lost">از دست‌رفته</option>
+            </select>
+
+            <label>تاریخ پیگیری بعدی</label>
+            <input id="customerFollowup" type="date">
+
+            <label>موضوع پیگیری</label>
+            <input id="customerFollowupSubject" placeholder="مثلاً تماس برای معرفی خدمات">
+
+            <label>توضیحات</label>
+            <textarea id="customerNotes" rows="3" placeholder="توضیحات مشتری..."></textarea>
+
+            <div class="modal-actions">
+                <button type="submit" class="primary-btn">ذخیره مشتری</button>
+                <button type="button" id="cancelModal" class="secondary-btn">انصراف</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Activity Modal -->
+<div class="modal" id="activityModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>ثبت فعالیت جدید</h3>
+            <button type="button" id="closeActivityModal" class="close-btn">×</button>
+        </div>
+
+        <form id="activityForm">
+            <label>انتخاب مشتری *</label>
+            <select id="activityCustomer" required>
+                <option value="">انتخاب مشتری</option>
+            </select>
+
+            <label>نوع فعالیت</label>
+            <select id="activityType">
+                <option value="call">تماس تلفنی</option>
+                <option value="meeting">جلسه</option>
+                <option value="message">پیام</option>
+                <option value="note">یادداشت</option>
+            </select>
+
+            <label>موضوع *</label>
+            <input id="activityTitle" required placeholder="موضوع فعالیت">
+
+            <label>تاریخ</label>
+            <input id="activityDate" type="date" required>
+
+            <label>توضیحات</label>
+            <textarea id="activityDescription" rows="4" placeholder="جزئیات فعالیت..."></textarea>
+
+            <div class="modal-actions">
+                <button type="submit" class="primary-btn">ثبت فعالیت</button>
+                <button type="button" id="cancelActivityModal" class="secondary-btn">انصراف</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIRA MARKET | فروشگاه اینترنتی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Vazirmatn,sans-serif;background:#f4f5f8;color:#252a34}
+a{text-decoration:none;color:inherit}
+header{background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px #0000000b}
+.top{max-width:1250px;margin:auto;padding:18px 20px;display:flex;align-items:center;gap:25px}
+.logo{font-size:27px;font-weight:900;color:#e52245;white-space:nowrap}
+.search{flex:1;background:#f1f2f5;border-radius:12px;padding:13px 18px;display:flex;gap:10px}
+.search input{border:0;background:none;outline:none;width:100%;font-family:inherit;font-size:14px}
+.actions{display:flex;gap:18px;align-items:center;white-space:nowrap;font-size:14px}
+.login{border:1px solid #ddd;padding:10px 15px;border-radius:9px}
+.cart{background:#e52245;color:#fff;padding:12px 17px;border-radius:10px}
+nav{border-top:1px solid #eee}
+.nav{max-width:1250px;margin:auto;padding:14px 20px;display:flex;gap:30px;overflow:auto;white-space:nowrap;font-size:13px}
+.nav a:hover{color:#e52245}
+.container{max-width:1250px;margin:25px auto;padding:0 20px}
+.hero{background:linear-gradient(110deg,#9e1737,#e52245,#ff657b);border-radius:20px;padding:45px;color:white;display:flex;justify-content:space-between;align-items:center;min-height:230px;overflow:hidden}
+.hero h1{font-size:32px;margin-bottom:15px}
+.hero p{font-size:15px;line-height:2}
+.hero button{margin-top:20px;padding:12px 25px;border:0;border-radius:9px;background:white;color:#d51e40;font-family:inherit;font-weight:bold;cursor:pointer}
+.hero-icon{font-size:100px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:35px 0 20px}
+.section-title h2{font-size:21px}
+.section-title span{color:#e52245;font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:15px}
+.category{background:white;border-radius:15px;padding:20px 10px;text-align:center;box-shadow:0 3px 12px #00000006}
+.category .emoji{font-size:34px;margin-bottom:10px}
+.category p{font-size:13px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:white;border-radius:15px;padding:15px;position:relative;transition:.2s;box-shadow:0 3px 12px #00000008}
+.product:hover{transform:translateY(-5px);box-shadow:0 8px 20px #00000012}
+.product-image{height:160px;background:#f7f7f9;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:65px;margin-bottom:15px}
+.discount{position:absolute;top:23px;right:23px;background:#e52245;color:white;padding:5px 9px;border-radius:7px;font-size:12px}
+.product h3{font-size:14px;line-height:2;height:55px;overflow:hidden}
+.rating{color:#e5a000;font-size:12px;margin:10px 0}
+.price{text-align:left;font-weight:bold;font-size:16px}
+.price small{font-size:11px;color:#777;font-weight:normal}
+.add{width:100%;margin-top:15px;padding:10px;border:0;border-radius:9px;background:#e52245;color:white;font-family:inherit;cursor:pointer}
+.add:hover{background:#bd1938}
+footer{margin-top:50px;background:#222a39;color:white;padding:35px 20px;text-align:center;line-height:2}
+.empty{text-align:center;background:white;padding:35px;border-radius:15px;color:#777;grid-column:1/-1}
+@media(max-width:850px){.products{grid-template-columns:repeat(2,1fr)}.categories{grid-template-columns:repeat(3,1fr)}.hero h1{font-size:24px}.hero-icon{font-size:65px}}
+@media(max-width:520px){.top{flex-wrap:wrap;gap:12px}.search{order:3;flex-basis:100%}.actions{margin-right:auto}.hero{padding:25px}.hero-icon{font-size:45px}.products{gap:10px}.product{padding:10px}.product-image{height:120px;font-size:48px}.product h3{font-size:12px}.price{font-size:13px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<div class="logo">VIRA MARKET</div>
+<div class="search">
+<span>🔍</span>
+<input id="searchInput" placeholder="جستجوی محصولات، برندها و کالاها..." oninput="searchProducts()">
+</div>
+<div class="actions">
+<a class="login" href="#">ورود | ثبت‌نام</a>
+<a class="cart" href="#products">🛒 <span id="cartCount">۰</span></a>
+</div>
+</div>
+<nav>
+<div class="nav">
+<a href="#">دسته‌بندی کالاها</a>
+<a href="#products">محصولات</a>
+<a href="#offers">پیشنهاد ویژه</a>
+<a href="#">پرفروش‌ترین‌ها</a>
+<a href="#">تماس با ما</a>
+</div>
+</nav>
+</header>
+
+<main class="container">
+<section class="hero">
+<div>
+<h1>به دنیای خرید هوشمند خوش آمدید!</h1>
+<p>VIRA MARKET؛ تجربه‌ای متفاوت از خرید آنلاین<br>تنوع محصولات، قیمت مناسب و خرید آسان</p>
+<button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">مشاهده محصولات</button>
+</div>
+<div class="hero-icon">🛍️</div>
+</section>
+
+<section>
+<div class="section-title"><h2>دسته‌بندی محصولات</h2><span>مشاهده همه ←</span></div>
+<div class="categories">
+<div class="category"><div class="emoji">📱</div><p>موبایل و دیجیتال</p></div>
+<div class="category"><div class="emoji">💻</div><p>لپ‌تاپ و کامپیوتر</p></div>
+<div class="category"><div class="emoji">👕</div><p>مد و پوشاک</p></div>
+<div class="category"><div class="emoji">💄</div><p>زیبایی و سلامت</p></div>
+<div class="category"><div class="emoji">🏠</div><p>خانه و آشپزخانه</p></div>
+<div class="category"><div class="emoji">🎮</div><p>بازی و سرگرمی</p></div>
+</div>
+</section>
+
+<section id="offers">
+<div class="section-title"><h2>🔥 پیشنهادهای ویژه</h2><span>فرصت خرید</span></div>
+<div class="products" id="products">
+<div class="product" data-name="گوشی موبایل سامسونگ">
+<span class="discount">۱۰٪ تخفیف</span>
+<div class="product-image">📱</div>
+<h3>گوشی موبایل سامسونگ</h3>
+<div class="rating">★★★★★</div>
+<div class="price">۱۸,۰۰۰,۰۰۰ <small>تومان</small></div>
+<button class="add" onclick="addToCart('گوشی موبایل سامسونگ')">افزودن به سبد خرید</button>
+</div>
+<div class="product" data-name="هدفون بی سیم">
+<span class="discount">۱۵٪ تخفیف</span>
+<div class="product-image">🎧</div>
+<h3>هدفون بی‌سیم با کیفیت بالا</h3>
+<div class="rating">★★★★★</div>
+<div class="price">۱,۲۰۰,۰۰۰ <small>تومان</small></div>
+<button class="add" onclick="addToCart('هدفون بی‌سیم')">افزودن به سبد خرید</button>
+</div>
+<div class="product" data-name="ساعت هوشمند">
+<div class="product-image">⌚</div>
+<h3>ساعت هوشمند نسل جدید</h3>
+<div class="rating">★★★★☆</div>
+<div class="price">۲,۵۰۰,۰۰۰ <small>تومان</small></div>
+<button class="add" onclick="addToCart('ساعت هوشمند')">افزودن به سبد خرید</button>
+</div>
+<div class="product" data-name="لپ تاپ">
+<span class="discount">۵٪ تخفیف</span>
+<div class="product-image">💻</div>
+<h3>لپ‌تاپ مناسب کار و تحصیل</h3>
+<div class="rating">★★★★★</div>
+<div class="price">۳۵,۰۰۰,۰۰۰ <small>تومان</small></div>
+<button class="add" onclick="addToCart('لپ‌تاپ')">افزودن به سبد خرید</button>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<h2>VIRA MARKET</h2>
+<p>بازار آنلاین شما؛ خریدی آسان، مطمئن و هوشمند</p>
+<p>تمام حقوق برای VIRA MARKET محفوظ است.</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(name) {
+    cart.push(name);
+    document.getElementById("cartCount").textContent =
+        cart.length.toLocaleString("fa-IR");
+    alert("محصول به سبد خرید اضافه شد: " + name);
+}
+
+function searchProducts() {
+    const query = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.querySelectorAll(".product").forEach(product => {
+        const name = product.dataset.name.toLowerCase();
+        product.style.display = name.includes(query) ? "" : "none";
+    });
+}
+</script>
+
+</body>
+</html>
