@@ -1,3 +1,4 @@
+
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -14,6 +15,7 @@ if (menuToggle && navLinks) {
 
     });
 
+    // بستن منو پس از انتخاب یکی از لینک‌ها
     navLinks.querySelectorAll("a").forEach(function (link) {
 
         link.addEventListener("click", function () {
@@ -26,6 +28,22 @@ if (menuToggle && navLinks) {
             );
 
         });
+
+    });
+
+    // بستن منو با کلید Escape
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            navLinks.classList.remove("active");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
 
     });
 
